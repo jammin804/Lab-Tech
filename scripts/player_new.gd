@@ -102,6 +102,7 @@ func die()-> void:
 	var status: String = "Failed"
 	var grade: int = 0
 
+	await get_tree().create_timer(2.0).timeout
 	Events.show_result_screen.emit(level_enemies_killed, level_damage_done, level_damage_taken, level_money, level_scraps, level_cores, status, grade)
 	#POLISH [Polishing] Have Teleport Animation Like Megamnan
 	#battery_empty.emit()

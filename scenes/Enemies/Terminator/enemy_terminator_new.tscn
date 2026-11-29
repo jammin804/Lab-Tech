@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dj0duemmxpn0o"]
+
+[ext_resource type="PackedScene" uid="uid://ca572jsuqp2nd" path="res://scenes/Enemies/New/enemy_new.tscn" id="1_uha68"]
+[ext_resource type="SpriteFrames" uid="uid://b5ob5de36sqtm" path="res://animations/enemies/terminator_animation.tres" id="2_ocpmv"]
+[ext_resource type="Resource" uid="uid://25emugxmss3f" path="res://resources/EnemyData/terminator/terminator_enemy.tres" id="3_ceaib"]
+
+[node name="EnemyTerminatorNew" unique_id=1545338994 instance=ExtResource("1_uha68")]
+
+[node name="EnemySprite" parent="." index="0" unique_id=1701616931]
+sprite_frames = ExtResource("2_ocpmv")
+animation = &"fire"
+
+[node name="StatsComponent" parent="." index="2" unique_id=1619784329]
+enemy_stats = ExtResource("3_ceaib")

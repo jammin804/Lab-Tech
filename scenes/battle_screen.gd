@@ -190,7 +190,7 @@ func _check_win_condition():
 		player_inst.is_magnetize = true
 		is_win_condition_met = true
 		await get_tree().create_timer(1.0).timeout
-		#TODO [fUTURE - Risk Reward Branch] Setup reward: increment the level/amount of enemies destroyed for the lab scene
+		#TODO [FUTURE - Risk Reward Branch] Setup reward: increment the level/amount of enemies destroyed for the lab scene
 		Globals.enemies_killed += enemies_defeated
 		if enemies_defeated > enemies_to_defeat:
 			total_cores_gained += 1

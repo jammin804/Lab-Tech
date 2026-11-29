@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cu3hhfewlxdf7"]
+
+[ext_resource type="Script" uid="uid://t5418gheysj" path="res://scenes/Currency/impulse_component.gd" id="1_1qkkv"]
+
+[node name="ImpulseComponent" type="Node" unique_id=1111081155]
+script = ExtResource("1_1qkkv")

@@ -13,6 +13,10 @@ var can_click: bool = false
 		type = value
 @export var player_reference : PlayerNew
 
+var is_sound_just_played: bool = false
+
+@onready var pickup_sfx: AudioStreamPlayer = %PickupSFX
+
 func _ready() -> void:
 	if not player_reference:
 		player_reference = get_tree().get_first_node_in_group("player") as PlayerNew
@@ -53,10 +57,10 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if can_click:
+		if can_click and is_sound_just_played == false:
 			Events.increase_currency.emit(type.money, money_amount)
-			#print("Money added")
-			queue_free()
+			play_sfx()
+			#queue_free()
 
 
 func _on_update_currency(amount) -> void:
@@ -71,3 +75,13 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	can_click = false
 	print("Can't Click")
+
+
+func play_sfx():
+	pickup_sfx.play()
+	is_sound_just_played = true
+	#self.queue_free()
+
+
+func _on_pickup_sfx_finished() -> void:
+	queue_free()

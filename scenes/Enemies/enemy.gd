@@ -194,6 +194,7 @@ func destroy():
 	destroy_anim.play("default")
 	hit_flash_anim.play("death")
 
+
 func move_enemy(delta):
 
 	if is_in_battle_scene or is_in_debug_mode:
@@ -202,70 +203,9 @@ func move_enemy(delta):
 		if enemy_type == ENEMY_TYPE.TERMINATOR and shot_cooldown_timer.is_stopped():
 			fire()
 
-func _drop_item() -> void:
-	pass
-
-func _on_hit_flash_anim_animation_finished(anim_name: StringName) -> void:
-	var money: Pickup = MONEY_SCENE.instantiate()
-	if anim_name == "death":
-
-		var amount = loot_amount[rng.rand_weighted(weights)]
-
-		money_label.text = str("$", amount)
-		money_label.show()
-		TweenFX.punch_in(money_label)
-		await TweenFX.punch_in(money_label).finished
-		money_label.hide()
-
-		Events.increase_currency.emit(amount)
-
-
-		money.global_transform = spawner.get_global_transform()
-		get_tree().current_scene.find_child("Pausable").add_child(money)
-		Events.update_curreny_amount.emit(amount)
-
-		#print(get_tree().current_scene.find_child("Pausable"))
-		self.queue_free()
-
-		Events.check_remaining.emit()
-
-func _on_lab_battle_scene_start() -> void:
-	is_in_battle_scene = true
-
-func _on_lab_uprgrade_scene_start() -> void:
-	is_in_battle_scene = false
-
-
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	queue_free()
-	Events.check_remaining.emit()
-
-
 func change_direction():
 	direction *= -1
 	enemy_sprite.scale.x *= -1
-
-
-func _choose_escape_option(options: ESCAPE_OPTIONS) -> void:
-	match options:
-		ESCAPE_OPTIONS.NORMAL:
-			#print("Normal Exit")
-			pattern_indicator.modulate = Color.ALICE_BLUE
-			escape_option = 0
-		ESCAPE_OPTIONS.ZIG_ZAG:
-			#print("Zig Exit")
-			pattern_indicator.modulate = Color.GOLD
-			escape_option = 1
-		ESCAPE_OPTIONS.SPEED_UP:
-			#print("Fast Exit")
-			pattern_indicator.modulate = Color.NAVY_BLUE
-
-			escape_option = 2
-		ESCAPE_OPTIONS.TELEPORT:
-			#print("Tele Exit")
-			pattern_indicator.modulate = Color.DARK_MAGENTA
-
-			escape_option = 3
 
 
 func update_hp_label():
@@ -297,3 +237,66 @@ func fire():
 		shot_cooldown_timer.start()
 	else:
 		return
+
+
+func spawn_money(money: Pickup) -> void:
+	money.global_transform = spawner.get_global_transform()
+	get_tree().current_scene.find_child("Pausable").add_child(money)
+
+
+func _choose_escape_option(options: ESCAPE_OPTIONS) -> void:
+	match options:
+		ESCAPE_OPTIONS.NORMAL:
+			#print("Normal Exit")
+			pattern_indicator.modulate = Color.ALICE_BLUE
+			escape_option = 0
+		ESCAPE_OPTIONS.ZIG_ZAG:
+			#print("Zig Exit")
+			pattern_indicator.modulate = Color.GOLD
+			escape_option = 1
+		ESCAPE_OPTIONS.SPEED_UP:
+			#print("Fast Exit")
+			pattern_indicator.modulate = Color.NAVY_BLUE
+
+			escape_option = 2
+		ESCAPE_OPTIONS.TELEPORT:
+			#print("Tele Exit")
+			pattern_indicator.modulate = Color.DARK_MAGENTA
+
+			escape_option = 3
+
+
+
+func _on_hit_flash_anim_animation_finished(anim_name: StringName) -> void:
+	var money: Pickup = MONEY_SCENE.instantiate()
+	if anim_name == "death":
+
+		var amount = loot_amount[rng.rand_weighted(weights)]
+
+		#money_label.text = str("$", amount)
+		#money_label.show()
+		#TweenFX.punch_in(money_label)
+		#await TweenFX.punch_in(money_label).finished
+		#money_label.hide()
+
+		#Events.increase_currency.emit(amount)
+
+		spawn_money(money)
+
+		Events.update_curreny_amount.emit(amount)
+
+		#print(get_tree().current_scene.find_child("Pausable"))
+		self.queue_free()
+
+		Events.check_remaining.emit()
+
+func _on_lab_battle_scene_start() -> void:
+	is_in_battle_scene = true
+
+func _on_lab_uprgrade_scene_start() -> void:
+	is_in_battle_scene = false
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
+	Events.check_remaining.emit()

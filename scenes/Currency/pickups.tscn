@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://c3wukkpq6fo6t" path="res://scripts/currency/pickups.gd" id="1_fjgk1"]
 [ext_resource type="Texture2D" uid="uid://btt7iex4c0cf0" path="res://assets/props/currency.png" id="2_blfsk"]
 [ext_resource type="Resource" uid="uid://cqjnab30m833y" path="res://resources/CurrencyData/money.tres" id="2_m4pjf"]
+[ext_resource type="PackedScene" uid="uid://bh6teeaq6uwqe" path="res://scenes/Components/shake_component.tscn" id="4_m4pjf"]
+[ext_resource type="Script" uid="uid://bdowcqxqr6fum" path="res://scenes/Components/shake_component.gd" id="5_736l4"]
+[ext_resource type="PackedScene" uid="uid://cu3hhfewlxdf7" path="res://scenes/Components/impulse_component.tscn" id="6_1ofta"]
+[ext_resource type="AudioStream" uid="uid://bian13svtk2ya" path="res://assets/music/sfx/PowerUp10.wav" id="7_ib7x1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ouy44"]
 atlas = ExtResource("2_blfsk")
@@ -37,13 +41,26 @@ type = ExtResource("2_m4pjf")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_c3q8q")
 autoplay = "default"
-frame_progress = 0.45781946
+frame_progress = 0.37765834
 speed_scale = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418574200]
 shape = SubResource("CircleShape2D_goy34")
 
+[node name="ShakeComponent" parent="." unique_id=407959762 node_paths=PackedStringArray("pickups") instance=ExtResource("4_m4pjf")]
+script = ExtResource("5_736l4")
+pickups = NodePath("..")
+
+[node name="ImpulseComponent" parent="." unique_id=1111081155 node_paths=PackedStringArray("pickups") instance=ExtResource("6_1ofta")]
+pickups = NodePath("..")
+
+[node name="PickupSFX" type="AudioStreamPlayer" parent="." unique_id=1771285076]
+unique_name_in_owner = true
+stream = ExtResource("7_ib7x1")
+bus = &"SFX"
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="finished" from="PickupSFX" to="." method="_on_pickup_sfx_finished"]

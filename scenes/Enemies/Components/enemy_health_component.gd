@@ -2,6 +2,7 @@ class_name EnemyHealthComponent
 extends Node
 
 @export var enemy_stats: EnemyStatsComponent
+@export var hp_label: Label
 
 var current_enemy_hp
 var max_enemy_hp
