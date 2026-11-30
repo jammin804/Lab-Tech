@@ -83,7 +83,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("3_plk1n")
 theme_override_font_sizes/font_size = 8
-text = "Retry?"
+text = "RETRY?"
 
 [node name="ReturnButton" type="Button" parent="PanelContainer/HeartContianer/VBoxContainer2/MarginContainer/ButtonOptionRow" unique_id=626246015]
 unique_name_in_owner = true
@@ -92,8 +92,8 @@ layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("3_plk1n")
 theme_override_font_sizes/font_size = 8
-text = "Retrun
-to Base"
+text = "RETURN
+TO BASE"
 
 [node name="ButtonOptionRow2" type="HBoxContainer" parent="PanelContainer/HeartContianer/VBoxContainer2/MarginContainer" unique_id=2064386374]
 unique_name_in_owner = true

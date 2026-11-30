@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d37hr5i350lqv" path="res://scenes/spark.tscn" id="8_db7qb"]
 [ext_resource type="PackedScene" uid="uid://dc6oenvkn8v04" path="res://scenes/Components/move_component.tscn" id="8_ee40u"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghd54"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_db7qb"]
 shader = ExtResource("1_ghd54")
 shader_parameter/hit_flash_color = Color(1, 1, 1, 1)
 shader_parameter/hit_flash_on = false
@@ -121,12 +121,11 @@ radius = 100.0
 collision_layer = 2
 collision_mask = 17
 script = ExtResource("1_nbenk")
-is_magnetize = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1621476336]
-material = SubResource("ShaderMaterial_ghd54")
+material = SubResource("ShaderMaterial_db7qb")
 sprite_frames = SubResource("SpriteFrames_xvrsg")
-animation = &"Idle"
+animation = &"Fire"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709502202]
 position = Vector2(-1, 6)
@@ -180,4 +179,5 @@ shape = SubResource("CircleShape2D_ghd54")
 [connection signal="drain_battery" from="FiringComponent" to="." method="_on_firing_component_drain_battery"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
 [connection signal="area_entered" from="Magnet" to="." method="_on_magnet_area_entered"]

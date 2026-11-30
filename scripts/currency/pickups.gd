@@ -12,10 +12,12 @@ var can_click: bool = false
 	set(value):
 		type = value
 @export var player_reference : PlayerNew
+@export var shader_material: Material
 
 var is_sound_just_played: bool = false
 
 @onready var pickup_sfx: AudioStreamPlayer = %PickupSFX
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 
 func _ready() -> void:
 	if not player_reference:
@@ -60,7 +62,6 @@ func _input(event: InputEvent) -> void:
 		if can_click and is_sound_just_played == false:
 			Events.increase_currency.emit(type.money, money_amount)
 			play_sfx()
-			#queue_free()
 
 
 func _on_update_currency(amount) -> void:
@@ -69,17 +70,20 @@ func _on_update_currency(amount) -> void:
 
 func _on_mouse_entered() -> void:
 	can_click = true
+	#sprite.material = shader_material
 	print("Can click?")
 
 
 func _on_mouse_exited() -> void:
 	can_click = false
+	#sprite.material = null
 	print("Can't Click")
 
 
 func play_sfx():
 	pickup_sfx.play()
 	is_sound_just_played = true
+
 	#self.queue_free()
 
 

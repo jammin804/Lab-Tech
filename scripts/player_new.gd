@@ -7,8 +7,12 @@ signal health_changed
 
 #const TALENT_TREE = preload("res://scenes/UI/New Talent Tree/talent_tree_2.tscn")
 #TODO 11/21 ADD the ability for player to figure only when the player clicks the player
-@export var is_magnetize = false
-var is_talent_tree_open = false
+@export var is_magnetize : bool = false
+@export var is_hovered : bool = false
+@export var need_to_click_player : bool = true
+
+var can_fire := false
+var is_talent_tree_open := false
 var level_damage_taken : int = 0
 var level_damage_done : int = 0
 var level_enemies_killed : int = 0
@@ -111,9 +115,18 @@ func die()-> void:
 
 
 func _on_area_2d_mouse_entered() -> void:
-	#if toggle_debug == true:
-		#_damage_player(10)
-	pass
+	#TODO ADD outline around player to indicate that user is hovering on the player character
+	#if need_to_click_player:
+		#is_hovered = true
+		#if is_hovered:
+			#can_fire = true
+	is_hovered = true
+	print("Is hovered: ", is_hovered)
+
+func _on_area_2d_mouse_exited() -> void:
+	is_hovered = false
+	print("Is hovered: ", is_hovered)
+
 
 
 func _on_magnet_area_entered(area: Area2D) -> void:

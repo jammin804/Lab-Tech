@@ -5,6 +5,7 @@ signal drain_battery(amount)
 
 @export var player: PlayerNew = null
 @export var player_anim : AnimatedSprite2D = null
+#@export var player_anim_outline: Animate
 @export var spawn_point : Marker2D
 @export var charge_progress_bar_container: HBoxContainer
 @export var spawn_offset : float = 30.0
@@ -43,14 +44,15 @@ func _process(delta: float) -> void:
 
 func _handle_firing_inputs(delta: float) -> void:
 #Regular Fire Code
-	if Input.is_action_just_pressed("left_click") and shoot_cooldown_timer.is_stopped() and can_fire == true:
+	if Input.is_action_just_pressed("left_click") and shoot_cooldown_timer.is_stopped() and player.is_hovered == true:
+	#and player.can_fire == true:
 		_shoot(0.0)
 	else:
 		is_shooting = false
 
 #region Charge Fire Code
 	if can_charge == true and player.current_health >= 25:
-		if Input.is_action_pressed("left_click"):
+		if Input.is_action_pressed("left_click")and player.is_hovered == true:
 			_process_charging(delta)
 
 
@@ -63,7 +65,6 @@ func _process_charging(delta: float) -> void:
 			is_charging = true
 
 		charge_percent += delta * PlayerManager.current_stats.charge_rate
-		#charge_percent += delta * 110
 
 		charge_percent = clampf(charge_percent, 0.0, 100.0)
 
