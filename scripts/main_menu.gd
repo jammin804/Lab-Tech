@@ -28,6 +28,9 @@ func _ready() -> void:
 
 	start_btn.pressed.connect(_on_start_new_game_pressed)
 
+	if %MainMenuBGM:
+		await get_tree().create_timer(1).timeout
+		%MainMenuBGM.play()
 
 
 

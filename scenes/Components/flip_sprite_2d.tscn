@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cqs6wbkvx8wuc"]
+
+[ext_resource type="Script" uid="uid://coyopt6gga1jv" path="res://scenes/Components/flip_sprite_2d.gd" id="1_6rpmi"]
+
+[node name="FlipSprite2D" type="Node" unique_id=381017783]
+script = ExtResource("1_6rpmi")

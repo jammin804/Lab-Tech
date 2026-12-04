@@ -1,15 +1,15 @@
 class_name EnemyProjectile
-extends Area2D
+extends HitBoxComponent
 
 @export var show_collision_sprite = true
 
 var direction : Vector2 = Vector2.LEFT
-var speed : float = 100.0
-var damage : float = 1.0
+@export var speed : float = 100.0
+#var damage : float = 1.0
 var has_collided : bool = false
 var block: int = 2
 
-@onready var hit: AnimatedSprite2D = $Hit
+#@onready var hit: AnimatedSprite2D = $Hit
 @onready var bullet: Sprite2D = $Bullet
 
 

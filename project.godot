@@ -12,11 +12,10 @@ config_version=5
 
 config/name="LabTech"
 config/version="0.1.0"
-run/main_scene="uid://1lqqs1b6h2wp"
+run/main_scene="uid://dqc5lw1huma4o"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-boot_splash/image="uid://dbl8lbdmt4md2"
+boot_splash/show_image=false
 config/icon="uid://vxcgvx8a67u6"
-boot_splash/minimum_display_time=1
 
 [audio]
 

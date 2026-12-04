@@ -3193,8 +3193,8 @@ layout_mode = 1
 libraries/ = SubResource("AnimationLibrary_5pajh")
 
 [node name="MainMenuBGM" type="AudioStreamPlayer2D" parent="." unique_id=2137175126]
+unique_name_in_owner = true
 stream = ExtResource("12_flqon")
-autoplay = true
 bus = &"Music"
 
 [node name="TestBtn" type="Button" parent="." unique_id=1697226949]

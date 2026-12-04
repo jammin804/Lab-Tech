@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cfypoto13ult6"]
+
+[ext_resource type="Script" uid="uid://dfrfxcbhaxxhp" path="res://scenes/Enemies/Projectile/enemy_bullet_hit_box_2d.gd" id="1_ayip3"]
+[ext_resource type="Texture2D" uid="uid://cpyvsv4132plm" path="res://scenes/Enemies/Projectile/Spritesheet.png" id="2_y4fxd"]
+[ext_resource type="Script" uid="uid://djbrhocgqkfrs" path="res://scenes/Enemies/Components/hurt_box_component.gd" id="3_y4fxd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo5cj"]
+atlas = ExtResource("2_y4fxd")
+region = Rect2(315, 26, 44, 29)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n2jif"]
+radius = 18.0
+height = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qti4y"]
+radius = 23.0
+
+[node name="EnemyBulletHitBox2D" type="Area2D" unique_id=1519609681]
+script = ExtResource("1_ayip3")
+metadata/_custom_type_script = "uid://malfhj6vcwci"
+
+[node name="Bullet" type="Sprite2D" parent="." unique_id=1899554403]
+texture = SubResource("AtlasTexture_oo5cj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1820903433]
+shape = SubResource("CapsuleShape2D_n2jif")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2116716023]
+
+[node name="CollisionSound" type="AudioStreamPlayer2D" parent="." unique_id=1812121344]
+
+[node name="HurtBoxComponenet" type="Area2D" parent="." unique_id=2093365672]
+script = ExtResource("3_y4fxd")
+metadata/_custom_type_script = "uid://djbrhocgqkfrs"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponenet" unique_id=209017203]
+shape = SubResource("CircleShape2D_qti4y")
