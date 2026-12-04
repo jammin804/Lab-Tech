@@ -16,8 +16,6 @@ radius = 20.0
 
 [node name="EnemyProjectile" type="Area2D" unique_id=1931707592 groups=["enemy_projectile"]]
 script = ExtResource("1_b5bkw")
-show_collision_sprite = null
-speed = null
 metadata/_custom_type_script = "uid://malfhj6vcwci"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=329779017]
@@ -37,5 +35,4 @@ metadata/_custom_type_script = "uid://djbrhocgqkfrs"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponenet" unique_id=998035449]
 shape = SubResource("CircleShape2D_qti4y")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

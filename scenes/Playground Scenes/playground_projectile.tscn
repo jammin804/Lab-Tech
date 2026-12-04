@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dftsfctliddp1"]
+
+[ext_resource type="PackedScene" uid="uid://dblngaa8rui4b" path="res://scenes/Enemies/Projectile/enemy_projectile.tscn" id="1_a2dwn"]
+[ext_resource type="Script" uid="uid://61b6eshudry5" path="res://scenes/Playground Scenes/playground_projectile.gd" id="1_fefo7"]
+[ext_resource type="PackedScene" uid="uid://b6jpedlj2cro4" path="res://scenes/Playground Scenes/new_player_shot.tscn" id="2_yqb3o"]
+
+[node name="PlaygroundProjectile" type="Node2D" unique_id=1103141274]
+script = ExtResource("1_fefo7")
+projectile_scene = ExtResource("2_yqb3o")
+
+[node name="EnemyProjectile" parent="." unique_id=1931707592 instance=ExtResource("1_a2dwn")]
+position = Vector2(157, 94)
+speed = 0.0
+
+[node name="FireButton" type="Button" parent="." unique_id=60838086]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "fire"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=726805902]
+position = Vector2(23, 94)

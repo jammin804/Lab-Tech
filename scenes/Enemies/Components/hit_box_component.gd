@@ -17,20 +17,6 @@ func _init() -> void:
 func reset() -> void:
 	_has_hit = false
 
-#TODO Finish the Hit and hurtbox interaction
-#func _ready() -> void:
-	#area_entered.connect(on_hurtbox_entered)
-#
-#
-#func on_hurtbox_entered(hurtbox: HurtBoxComponenet) -> void:
-	#if not hurtbox is HurtBoxComponenet:
-		#return
-	#if hurtbox.is_invicible:
-		#return
-#
-	#hit_hurtbox.emit()
-	##hurtbox
-
 
 func _on_area_entered(area: Area2D) -> void:
 	if not area is not HurtBoxComponenet:

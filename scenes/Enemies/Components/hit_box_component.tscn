@@ -2,5 +2,22 @@
 
 [ext_resource type="Script" uid="uid://malfhj6vcwci" path="res://scenes/Enemies/Components/hit_box_component.gd" id="1_tyjyt"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tyjyt"]
+load_path = "res://.godot/imported/shot1.png-98f4abc669ec7e6bf7e943a28f6c6c8e.ctex"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tyjyt"]
+radius = 8.0
+height = 16.0
+
 [node name="HitBoxComponent" type="Area2D" unique_id=337706392]
 script = ExtResource("1_tyjyt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1223473775]
+texture = SubResource("CompressedTexture2D_tyjyt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2106223052]
+shape = SubResource("CapsuleShape2D_tyjyt")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=469713869]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
