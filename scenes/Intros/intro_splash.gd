@@ -4,9 +4,9 @@ extends Node2D
 
 func _ready() -> void:
 	animation_player.play("fade_in")
-	await get_tree().create_timer(6).timeout
+	await get_tree().create_timer(4).timeout
 	animation_player.play("fade_out")
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(2).timeout
 	LevelTransition.change_scene_to("res://scenes/main_menu.tscn")
 
 
