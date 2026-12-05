@@ -20,5 +20,7 @@ func _spawn_projectile() -> void:
 
 func _on_enemy_hit(_hitbox: HitBoxComponent, enemy: Node2D) -> void:
 	enemy.modulate = Color.RED
+	enemy.remove_block()
 	await get_tree().create_timer(1).timeout
-	enemy.modulate = Color.WHITE
+	if enemy != null:
+		enemy.modulate = Color.WHITE

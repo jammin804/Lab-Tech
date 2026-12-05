@@ -9,7 +9,7 @@ load_path = "res://.godot/imported/shot1.png-98f4abc669ec7e6bf7e943a28f6c6c8e.ct
 radius = 8.0
 height = 16.0
 
-[node name="NewPlayerShot" type="Area2D" unique_id=337706392]
+[node name="NewPlayerShot" type="Area2D" unique_id=337706392 groups=["player"]]
 script = ExtResource("1_2jfp6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1223473775]

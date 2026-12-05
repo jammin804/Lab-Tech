@@ -19,5 +19,3 @@ texture = SubResource("CompressedTexture2D_tyjyt")
 shape = SubResource("CapsuleShape2D_tyjyt")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=469713869]
-
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]

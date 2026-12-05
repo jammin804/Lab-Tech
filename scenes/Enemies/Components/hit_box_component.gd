@@ -19,15 +19,14 @@ func reset() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if not area is not HurtBoxComponenet:
-		return
+	if get_tree().has_group("player"):
 
-	var hurtbox := area as HurtBoxComponenet
-	var already_hit := one_shot and _has_hit
+		var hurtbox := area as HurtBoxComponenet
+		var already_hit := one_shot and _has_hit
 
-	if already_hit or hurtbox.is_invincible:
-		return
+		if already_hit or hurtbox.is_invincible:
+			return
 
-	_has_hit = true
-	hurtbox.take_damage(self)
-	hit.emit(hurtbox)
+		_has_hit = true
+		hurtbox.take_damage(self)
+		hit.emit(hurtbox)
