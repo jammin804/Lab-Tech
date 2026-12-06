@@ -10,17 +10,20 @@ extends Control
 var lab_scene: String = "res://scenes/lab.tscn"
 var level_1: String = "res://scenes/Levels/level_1.tscn"
 var level_test: String = "res://scenes/Levels/playground_level.tscn"
-#var load_scene: String = "res://scenes/Levels/loading_screen.tscn"
+
+var player_stats: PlayerStats
+var save_data: SaveGame
 
 func _ready() -> void:
-	#if $MainMenmBGM.Volume < -10.0:
-		#$MainMenmBGM.Volume = -10.0
 
 	var tree = get_tree()
 	if tree.paused == true:
 		tree.paused = false
 
-	if SaveLoad.has_save_file():
+	player_stats = PlayerStats.new()
+
+	#if SaveLoad.has_save_file():
+	if FileAccess.file_exists("user://savegame.tres"):
 		continue_btn.show()
 		continue_btn.pressed.connect(_on_continue_pressed)
 	else:
@@ -32,16 +35,46 @@ func _ready() -> void:
 		await get_tree().create_timer(1).timeout
 		%MainMenuBGM.play()
 
+func _save_game() -> void:
+	save_data.player_lives = Globals.player_lives
+	save_data.player_stats = player_stats
+	save_data.current_shot_power = PlayerManager.current_stats.power
+	save_data.current_attack_speed = PlayerManager.current_stats.fire_rate_multipler
+	save_data.current_charge_multipler= PlayerManager.current_stats.charge_damage_multipler
+	save_data.current_shields = PlayerManager.current_stats.shields
+	#save_data.upgrades = upgrade_handler.get_all_upgrades() #TODO Add upgrades handler
+	save_data.levels = Globals.level
+	save_data.zones = Globals.zone
+	save_data.save_data()
+
+func _load_game() -> void:
+	save_data = SaveGame.load_data()
+	assert(save_data, "Couldn't load last save")
+
+	Globals.player_lives = save_data.player_lives
+	player_stats = save_data.player_stats
+	PlayerManager.current_stats.power = save_data.current_shot_power
+	PlayerManager.current_stats.fire_rate_multipler = save_data.current_attack_speed
+	PlayerManager.current_stats.charge_damage_multipler = save_data.current_charge_multipler
+	PlayerManager.current_stats.shields = save_data.current_shields
+	Globals.level = save_data.levels
+	Globals.zone = save_data.zones
+	#upgrade_handler.add_upgrades(save_data.upgrades)  #TODO Add upgrades handler
+
 
 
 func _on_continue_pressed() -> void:
 	continue_btn.release_focus()
-	SaveLoad._load()
+	_load_game()
+	#SaveLoad._load()
 	_play_transiiton(lab_scene, "continue_blink")
 
 func _on_start_new_game_pressed() -> void:
 	start_btn.release_focus()
-	SaveLoad._reset_save_file()
+
+	save_data = SaveGame.new()
+	_save_game()
+	#SaveLoad._reset_save_file()
 	_play_transiiton(level_1, "blink")
 
 

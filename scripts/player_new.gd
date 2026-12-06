@@ -5,8 +5,6 @@ signal health_changed
 
 @export var toggle_debug: bool = false
 
-#const TALENT_TREE = preload("res://scenes/UI/New Talent Tree/talent_tree_2.tscn")
-#TODO 11/21 ADD the ability for player to figure only when the player clicks the player
 @export var is_magnetize : bool = false
 @export var is_hovered : bool = false
 @export var need_to_click_player : bool = true
@@ -68,7 +66,7 @@ func _on_currency_gained(amount: int, type_title: String="money") -> void:
 		SaveLoad.SaveFileData.core += amount
 
 
-	SaveLoad._save()
+	SaveLoad._save() #TODO Should this be done after the player leaves the level
 
 func _on_max_health_upgraded(new_max: float) -> void:
 	max_health = new_max

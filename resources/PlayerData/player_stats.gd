@@ -2,8 +2,10 @@ class_name PlayerStats
 extends Resource
 
 #TODO Help creating skill tree and have the skill tree communicate with the player stats with passives
+
 enum Form {DEFAULT, COMBINED, AVATAR}
 
+#TODO [URGENT] 12/6: Continue to work on getting the upgrades to fit with the player stats. Link the remaining upgrades
 enum upgrades {ADD_DAMAGE, ADD_DAMAGE_MULTI, ADD_ATTACK_SPEED, ADD_BULLET, ADD_TO_BULLET, ADD_HEALTH, ADD_TO_CHARGE, REDUCE_CHARGE_RATE, ADD_SHIELD, ADD_ENEMY}
 
 @export var battery_tanks : int = 1 #Player Max HP
@@ -21,30 +23,15 @@ enum upgrades {ADD_DAMAGE, ADD_DAMAGE_MULTI, ADD_ATTACK_SPEED, ADD_BULLET, ADD_T
 @export var current_form: Form = Form.DEFAULT
 
 #Attributes
+@export var player_lives: int = 3 # need this to be saved in the save system after update of lives
+	#set(value):
+		#player_lives = clampi(value, 0, 10)
+@export var shields: int = 0
 @export var super_click : bool = false
 @export var auto_fire : bool = false
 @export var power : int = 15
-#@export var range : int = 2
 @export var rapid : int = 1 #Bullets per shot
 @export var can_charge : bool = true
 @export var charge_rate : float = 40.0
 @export var charge_damage_multipler : float = 1.5
 @export var double_down : bool = false
-
-
-
-#TODO [URGENT] 11/11: Continue to work on getting the upgrades to fit with the player stats. Link the remaining upgrades
-#region Testing Code for upgrade
-
-#Base Stats
-#var damage = 200
-#var hp = 100
-#var bullets = 1
-#
-##Upgrade Stats
-#var addHealth = 0
-#var damageMulti = 0
-#var attackSpeedMulti = 0
-
-
-#endregion

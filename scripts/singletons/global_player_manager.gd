@@ -16,13 +16,13 @@ func _ready() -> void:
 func save_player_state(player) -> void:
 	current_health_cache = player.current_health
 
-func load_player_state(player) -> void:
-	if should_restore_player or current_health_cache < 0:
-		# Full restore context (Upgrade Scene or first loade)
-		player.current_health = player.max_health
-		should_restore_player = false
-	else:
-		player.current_health = current_health_cache
+#func load_player_state(player) -> void:
+	#if should_restore_player or current_health_cache < 0:
+		## Full restore context (Upgrade Scene or first loade)
+		#player.current_health = player.max_health
+		#should_restore_player = false
+	#else:
+		#player.current_health = current_health_cache
 
 func add_upgrade(upgrade, stats):
 	print("Current stats: ", PlayerManager.current_stats.damage_multipler)

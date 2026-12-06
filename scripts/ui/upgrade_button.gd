@@ -44,7 +44,6 @@ func _on_pressed() -> void:
 	if skill.cost <= SaveLoad.SaveFileData.money and is_upgradable() and not enabled:
 		SaveLoad.SaveFileData.money -= skill.cost
 		enabled = true
-		#SaveLoad.SaveFileData.set_and_save()
 		get_parent().get_parent().get_parent().on_upgrade_purchased()
 		#get_parent().get_parent().get_parent().get_total_stats()
 	else:
