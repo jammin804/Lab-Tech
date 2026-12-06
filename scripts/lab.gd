@@ -3,8 +3,8 @@ extends Node2D
 
 #signal game_over
 
-#TODO 11/13 work on the restart scene after game over
-#TODO 11/13 [Afternoon] Link the game flow together from starting a new game to losing and to continue
+#TODO 12/6 work on the restart scene after game over
+#TODO 12/6 [Afternoon] Link the game flow together from starting a new game to losing and to continue
 
 @export_category("Debug Varibles")
 @export var toggle_debug : bool = false
@@ -48,7 +48,6 @@ var is_game_over: bool = false
 @onready var lab_gui: LabGui = %LabGui
 @onready var zone_complete: ZoneComplete = %ZoneComplete
 @onready var game_over: GameOver = %GameOver
-
 
 
 @onready var resume_btn: UI_Button = %ResumeBtn
@@ -163,6 +162,7 @@ func _on_upgrades_btn_pressed() -> void:
 	open_upgrade_shop()
 
 func _on_scene_loading_finished() -> void:
+
 	#TODO 11/13 Make sure the set wave doesn't run if its supposed to be a game over
 	_is_wave_set()
 	lab_gui.update_progress_bar(Globals.previous_killed, Globals.enemies_killed)

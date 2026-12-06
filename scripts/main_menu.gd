@@ -1,6 +1,10 @@
 class_name MainMenu
 extends Control
 
+
+@export var save_component: SaveComponenet
+
+
 #POLISH 11/19 [URGENT] Going to use the m6x11 need to add to all before push
 @onready var settings_menu: Control = $SettingsMenu
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -11,8 +15,8 @@ var lab_scene: String = "res://scenes/lab.tscn"
 var level_1: String = "res://scenes/Levels/level_1.tscn"
 var level_test: String = "res://scenes/Levels/playground_level.tscn"
 
-var player_stats: PlayerStats
-var save_data: SaveGame
+#var player_stats: PlayerStats
+#var save_data: SaveGame
 
 func _ready() -> void:
 
@@ -20,7 +24,7 @@ func _ready() -> void:
 	if tree.paused == true:
 		tree.paused = false
 
-	player_stats = PlayerStats.new()
+	#save_component.player_stats = PlayerStats.new()
 
 	#if SaveLoad.has_save_file():
 	if FileAccess.file_exists("user://savegame.tres"):
@@ -35,45 +39,45 @@ func _ready() -> void:
 		await get_tree().create_timer(1).timeout
 		%MainMenuBGM.play()
 
-func _save_game() -> void:
-	save_data.player_lives = Globals.player_lives
-	save_data.player_stats = player_stats
-	save_data.current_shot_power = PlayerManager.current_stats.power
-	save_data.current_attack_speed = PlayerManager.current_stats.fire_rate_multipler
-	save_data.current_charge_multipler= PlayerManager.current_stats.charge_damage_multipler
-	save_data.current_shields = PlayerManager.current_stats.shields
-	#save_data.upgrades = upgrade_handler.get_all_upgrades() #TODO Add upgrades handler
-	save_data.levels = Globals.level
-	save_data.zones = Globals.zone
-	save_data.save_data()
-
-func _load_game() -> void:
-	save_data = SaveGame.load_data()
-	assert(save_data, "Couldn't load last save")
-
-	Globals.player_lives = save_data.player_lives
-	player_stats = save_data.player_stats
-	PlayerManager.current_stats.power = save_data.current_shot_power
-	PlayerManager.current_stats.fire_rate_multipler = save_data.current_attack_speed
-	PlayerManager.current_stats.charge_damage_multipler = save_data.current_charge_multipler
-	PlayerManager.current_stats.shields = save_data.current_shields
-	Globals.level = save_data.levels
-	Globals.zone = save_data.zones
+#func _save_game() -> void:
+	#save_component.polsave_data.player_lives = Globals.player_lives
+	#save_data.player_stats = save_component.player_stats
+	#save_data.current_shot_power = PlayerManager.current_stats.power
+	#save_data.current_attack_speed = PlayerManager.current_stats.fire_rate_multipler
+	#save_data.current_charge_multipler= PlayerManager.current_stats.charge_damage_multipler
+	#save_data.current_shields = PlayerManager.current_stats.shields
+	##save_data.upgrades = upgrade_handler.get_all_upgrades() #TODO Add upgrades handler
+	#save_data.levels = Globals.level
+	#save_data.zones = Globals.zone
+	#save_data.save_data()
+#
+#func _load_game() -> void:
+	#save_data = SaveGame.load_data()
+	#assert(save_data, "Couldn't load last save")
+#
+	#Globals.player_lives = save_data.player_lives
+	#player_stats = save_data.player_stats
+	#PlayerManager.current_stats.power = save_data.current_shot_power
+	#PlayerManager.current_stats.fire_rate_multipler = save_data.current_attack_speed
+	#PlayerManager.current_stats.charge_damage_multipler = save_data.current_charge_multipler
+	#PlayerManager.current_stats.shields = save_data.current_shields
+	#Globals.level = save_data.levels
+	#Globals.zone = save_data.zones
 	#upgrade_handler.add_upgrades(save_data.upgrades)  #TODO Add upgrades handler
 
 
 
 func _on_continue_pressed() -> void:
 	continue_btn.release_focus()
-	_load_game()
+	save_component._load_game()
 	#SaveLoad._load()
 	_play_transiiton(lab_scene, "continue_blink")
 
 func _on_start_new_game_pressed() -> void:
 	start_btn.release_focus()
 
-	save_data = SaveGame.new()
-	_save_game()
+	save_component.save_data = SaveGame.new()
+	save_component._save_game()
 	#SaveLoad._reset_save_file()
 	_play_transiiton(level_1, "blink")
 

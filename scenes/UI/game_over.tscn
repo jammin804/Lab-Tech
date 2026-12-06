@@ -4,11 +4,12 @@
 [ext_resource type="Script" uid="uid://c8autoqrmwpe0" path="res://scripts/ui/UI Scenes/game_over.gd" id="1_vop4n"]
 [ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="2_a2ham"]
 [ext_resource type="AudioStream" uid="uid://jd6x1vl10ko3" path="res://assets/music/bgm/lesiakower-8-bit-game-over-sound-effect-331435.mp3" id="3_l48yu"]
+[ext_resource type="PackedScene" uid="uid://dxin175grdpw3" path="res://scenes/Components/save_component.tscn" id="5_yv7mv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11a1n"]
 bg_color = Color(0.025840001, 0.025840001, 0.025840001, 0.70000005)
 
-[node name="GameOver" type="Control" unique_id=1534615213]
+[node name="GameOver" type="Control" unique_id=1534615213 node_paths=PackedStringArray("save_component")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vop4n")
+save_component = NodePath("SaveComponent")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=44441938]
 layout_mode = 1
@@ -51,6 +53,7 @@ layout_mode = 2
 
 [node name="RetryZoneButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer" unique_id=61005845]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(130, 26)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -68,6 +71,8 @@ text = "Return to Title"
 [node name="GameOverMusic" type="AudioStreamPlayer2D" parent="." unique_id=1038476436]
 stream = ExtResource("3_l48yu")
 bus = &"Music"
+
+[node name="SaveComponent" parent="." unique_id=691469457 instance=ExtResource("5_yv7mv")]
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/RetryZoneButton" to="." method="_on_retry_zone_button_pressed"]

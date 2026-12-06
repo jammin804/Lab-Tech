@@ -19,6 +19,7 @@
 [ext_resource type="Theme" uid="uid://dx0gf6gbauc7h" path="res://themes/lab_gui_theme.tres" id="14_a60bd"]
 [ext_resource type="PackedScene" uid="uid://edlqqwhtasyq" path="res://scenes/UI/heart_break.tscn" id="17_a60bd"]
 [ext_resource type="PackedScene" uid="uid://bogawab6ydtph" path="res://scenes/UI/result_screen_new.tscn" id="18_811s2"]
+[ext_resource type="PackedScene" uid="uid://dxin175grdpw3" path="res://scenes/Components/save_component.tscn" id="20_811s2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkca0"]
 atlas = ExtResource("3_hk2jt")
@@ -278,10 +279,11 @@ region = Rect2(26, 42, 16, 16)
 atlas = ExtResource("6_a60bd")
 region = Rect2(26, 21, 16, 16)
 
-[node name="Level1" type="Node" unique_id=1489670400 node_paths=PackedStringArray("pause_menu", "settings_menu", "player_spawn", "enemies_remaining_label", "spawns_remaining_label")]
+[node name="Level1" type="Node" unique_id=1489670400 node_paths=PackedStringArray("save_component", "pause_menu", "settings_menu", "player_spawn", "enemies_remaining_label", "spawns_remaining_label")]
 process_mode = 3
 script = ExtResource("1_iiv34")
 level_info = ExtResource("2_a60bd")
+save_component = NodePath("SaveComponent")
 pause_menu = NodePath("UILayer/Menus/PauseMenu/PauseLayer/PauseMenu")
 settings_menu = NodePath("UILayer/Menus/PauseMenu/PauseLayer/SettingsMenu")
 player = ExtResource("2_vtd0g")
@@ -551,6 +553,8 @@ offset_bottom = 28.0
 texture_normal = SubResource("AtlasTexture_4xsrm")
 texture_pressed = SubResource("AtlasTexture_hc568")
 texture_hover = SubResource("AtlasTexture_0r5j3")
+
+[node name="SaveComponent" parent="." unique_id=691469457 instance=ExtResource("20_811s2")]
 
 [connection signal="body_entered" from="Pausable/SwitchCollision" to="." method="_on_switch_collision_body_entered"]
 [connection signal="pressed" from="UILayer/PauseBtn" to="." method="_on_pause_btn_pressed"]

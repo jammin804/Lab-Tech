@@ -3,6 +3,8 @@ extends Node
 
 @export_group("Level Information")
 @export var level_info: Levels
+@export var save_component: SaveComponenet
+
 
 @export_category("Menu UI Components")
 @export var pause_menu: PauseMenu
@@ -208,7 +210,6 @@ func _check_win_condition():
 		#play animation to show number (or array of hearts) then choose the last heart and show heart break animation
 		if Globals.player_lives <= 0:
 			get_tree().change_scene_to_file("res://scenes/lab.tscn")
-	print("Win condition ", is_win_condition_met)
 
 
 func _on_switch_collision_body_entered(body: Enemy) -> void:

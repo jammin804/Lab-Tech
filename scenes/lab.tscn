@@ -314,8 +314,6 @@ texture_normal = SubResource("AtlasTexture_kxeyc")
 texture_pressed = SubResource("AtlasTexture_jie0k")
 texture_hover = SubResource("AtlasTexture_ffhs6")
 
-[node name="Node" type="Node" parent="CanvasLayer/Pausable" unique_id=1789906161]
-
 [node name="ZoneComplete" parent="CanvasLayer/Pausable" unique_id=1441511533 instance=ExtResource("22_kvhjj")]
 unique_name_in_owner = true
 visible = false
