@@ -5,6 +5,7 @@ const SAVE_PATH := "user://savegame.tres"
 
 @export var player_stats: PlayerStats
 @export var player_lives : int
+@export var player_has_been_clicked : bool
 @export var current_shot_power: int
 @export var current_charge_multipler: float
 @export var current_attack_speed: float
@@ -15,6 +16,7 @@ const SAVE_PATH := "user://savegame.tres"
 @export var current_battery_percentage: float
 @export var zones: int
 @export var levels: int
+
 
 func save_data () -> void:
 	var err := ResourceSaver.save(self, SAVE_PATH)

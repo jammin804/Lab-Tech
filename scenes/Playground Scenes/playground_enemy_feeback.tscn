@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cqueta70ubjqr" path="res://scenes/enemy.tscn" id="2_vn7cl"]
 [ext_resource type="Script" uid="uid://cktn3xnxs2ojs" path="res://resources/EnemyData/enemy_stats.gd" id="3_gpgsu"]
 [ext_resource type="PackedScene" uid="uid://cooeppa7wcj7x" path="res://scenes/camera.tscn" id="6_ixfm3"]
+[ext_resource type="PackedScene" uid="uid://c05bbuyxhk1d2" path="res://scenes/Components/money_component.tscn" id="7_1jfuw"]
 
 [sub_resource type="Resource" id="Resource_vn7cl"]
 script = ExtResource("3_gpgsu")
@@ -29,9 +30,11 @@ mouse_filter = 2
 theme = ExtResource("1_vn7cl")
 
 [node name="Player" parent="Pausable" unique_id=98801044 instance=ExtResource("1_pdspe")]
+visible = false
 position = Vector2(67, 135)
 
 [node name="Enemy2" parent="Pausable" unique_id=1965764076 instance=ExtResource("2_vn7cl")]
+visible = false
 position = Vector2(288, 138)
 is_in_debug_mode = true
 stats = SubResource("Resource_vn7cl")
@@ -40,12 +43,27 @@ frequency = 2.0
 amplitude = 3.0
 
 [node name="Camera" parent="Pausable" unique_id=263792174 instance=ExtResource("6_ixfm3")]
+visible = false
 anchor_mode = 0
 
-[node name="Button" type="Button" parent="." unique_id=631520270]
-offset_left = 176.0
-offset_right = 320.0
-offset_bottom = 24.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=376022772]
+offset_left = 178.0
+offset_right = 322.0
+offset_bottom = 52.0
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=631520270]
+layout_mode = 2
 text = "reload scene"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="MoneyIncrease" type="Button" parent="VBoxContainer" unique_id=613908851]
+layout_mode = 2
+text = "money up"
+
+[node name="MoneyComponent" parent="." unique_id=927207472 instance=ExtResource("7_1jfuw")]
+offset_left = 146.0
+offset_top = 82.0
+offset_right = 146.0
+offset_bottom = 82.0
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MoneyIncrease" to="." method="_on_money_increase_pressed"]

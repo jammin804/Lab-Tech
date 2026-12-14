@@ -129,7 +129,6 @@ func _on_return_pressed ()-> void:
 
 	queue_free()
 
-
 	LevelTransition.change_scene_to("res://scenes/lab.tscn")
 	update_wave_data()
 

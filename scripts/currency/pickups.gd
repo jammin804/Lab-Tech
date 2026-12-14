@@ -1,12 +1,6 @@
 class_name Pickup
 extends Area2D
 
-var direction : Vector2
-var speed : float = 175.0
-var collected: bool
-var money_amount: int = 0
-var can_click: bool = false
-
 #POLISH 11/20 Have the currency explode from enemy using particles and have them magentize to player and increase the money, similar to Well Dweller
 @export var type : Currency:
 	set(value):
@@ -14,10 +8,17 @@ var can_click: bool = false
 @export var player_reference : PlayerNew
 @export var shader_material: Material
 
+var direction : Vector2
+var speed : float = 175.0
+var collected: bool
+var money_amount: int = 0
+var can_click: bool = false
+
 var is_sound_just_played: bool = false
 
 @onready var pickup_sfx: AudioStreamPlayer = %PickupSFX
 @onready var sprite: AnimatedSprite2D = $Sprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _ready() -> void:
 	if not player_reference:
@@ -25,7 +26,7 @@ func _ready() -> void:
 
 	#Initalizing Signals
 	Events.update_curreny_amount.connect(_on_update_currency)
-
+	animation_player.play("bounce")
 
 func _process(delta: float) -> void:
 	if player_reference and player_reference.is_magnetize == true:

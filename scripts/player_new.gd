@@ -31,6 +31,9 @@ var current_health: float = 100.0:
 @onready var spark: Node2D = $Spark
 @onready var hit_flash_anim: AnimationPlayer = $HitFlashAnim
 @onready var firing_component: Firing = $FiringComponent
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var click_me: Control = $ClickMe
+@onready var click_me_cursor: Sprite2D = $ClickMeCursor
 
 
 func _ready() -> void:
@@ -46,6 +49,9 @@ func _ready() -> void:
 	Events.increase_currency.connect(_on_currency_gained)
 	Events.level_complete.connect(_on_level_complete)
 	Events.player_spawned.emit(self)
+	firing_component.player_clicked.connect(_on_player_clicked)
+
+	check_if_player_has_been_clicked()
 
 func _on_damage_done(amount: int) -> void:
 	level_damage_done += amount
@@ -145,3 +151,13 @@ func _on_firing_component_drain_battery(amount: Variant) -> void:
 
 func _on_level_complete() -> void:
 	die()
+
+
+func check_if_player_has_been_clicked() -> void:
+	if Globals.player_has_been_clicked == true:
+		click_me.visible = false
+		click_me_cursor.visible = false
+
+
+func _on_player_clicked() -> void:
+	check_if_player_has_been_clicked()

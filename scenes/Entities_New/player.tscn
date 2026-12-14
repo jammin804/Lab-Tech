@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://dyk04xec0djot" path="res://scenes/UI/charge_progress_bar_container.tscn" id="6_s81oc"]
 [ext_resource type="PackedScene" uid="uid://d37hr5i350lqv" path="res://scenes/spark.tscn" id="8_db7qb"]
 [ext_resource type="PackedScene" uid="uid://dc6oenvkn8v04" path="res://scenes/Components/move_component.tscn" id="8_ee40u"]
+[ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="9_ee40u"]
+[ext_resource type="Texture2D" uid="uid://brvmjalwweco2" path="res://assets/ui/hud/Sprite-0001.png" id="10_at3uw"]
+[ext_resource type="PackedScene" uid="uid://c05bbuyxhk1d2" path="res://scenes/Components/money_component.tscn" id="10_nnxls"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_db7qb"]
 shader = ExtResource("1_ghd54")
@@ -117,6 +120,53 @@ radius = 23.409399
 [sub_resource type="CircleShape2D" id="CircleShape2D_ghd54"]
 radius = 100.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_qti4y"]
+font = ExtResource("9_ee40u")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnxls"]
+atlas = ExtResource("10_at3uw")
+region = Rect2(67, 112, 12, 16)
+
+[sub_resource type="Animation" id="Animation_kxfr3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ClickMeCursor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -23)]
+}
+
+[sub_resource type="Animation" id="Animation_gscn3"]
+resource_name = "bounce"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ClickMeCursor:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -23), Vector2(0, -26)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j5hlq"]
+_data = {
+&"RESET": SubResource("Animation_kxfr3"),
+&"bounce": SubResource("Animation_gscn3")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=98801044 groups=["player"]]
 collision_layer = 2
 collision_mask = 17
@@ -175,6 +225,38 @@ shape = SubResource("CircleShape2D_qti4y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Magnet" unique_id=968443923]
 position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_ghd54")
+
+[node name="ClickMe" type="Control" parent="." unique_id=1949327354]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -19.0
+offset_top = -37.51989
+offset_right = -19.0
+offset_bottom = -37.51989
+
+[node name="Label" type="Label" parent="ClickMe" unique_id=1408941411]
+layout_mode = 0
+offset_right = 45.0
+offset_bottom = 8.0
+theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("9_ee40u")
+text = "Click To Fire"
+label_settings = SubResource("LabelSettings_qti4y")
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Money" parent="." unique_id=927207472 instance=ExtResource("10_nnxls")]
+
+[node name="ClickMeCursor" type="Sprite2D" parent="." unique_id=727552001]
+position = Vector2(0, -23)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_nnxls")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=650157752]
+libraries/ = SubResource("AnimationLibrary_j5hlq")
+autoplay = &"bounce"
 
 [connection signal="drain_battery" from="FiringComponent" to="." method="_on_firing_component_drain_battery"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -2,6 +2,7 @@ class_name Firing
 extends Node
 
 signal drain_battery(amount)
+signal player_clicked
 
 @export var player: PlayerNew = null
 @export var player_anim : AnimatedSprite2D = null
@@ -91,6 +92,10 @@ func _release_charging() -> void:
 
 
 func _shoot(charge_percentage : float):
+	if Globals.player_has_been_clicked == false:
+		Globals.player_has_been_clicked = true
+		player_clicked.emit()
+
 	fire_sfx.play()
 	is_shooting = true
 

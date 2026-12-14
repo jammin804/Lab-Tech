@@ -12,8 +12,6 @@ var zones_unlocked: int = 1
 var total_zones: int = 5
 
 
-
-
 var can_screenshake : bool = true #When damage or upgrade is at a certian level screen shake
 var enemies_killed : int = 0
 var previous_killed: int = 0
@@ -23,3 +21,4 @@ var num_until_boss : int
 var player_lives: int = 3:  # need this to be saved in the save system after update of lives
 	set(value):
 		player_lives = clampi(value, 0, 10)
+var player_has_been_clicked : bool = false

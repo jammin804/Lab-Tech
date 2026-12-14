@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c05bbuyxhk1d2"]
+
+[ext_resource type="Script" uid="uid://vmdn7um24jvs" path="res://scenes/Components/money_component.gd" id="1_0k01d"]
+[ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="1_nw0qg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qti4y"]
+font = ExtResource("1_nw0qg")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MoneyComponent" type="Control" unique_id=927207472]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0k01d")
+
+[node name="Label" type="Label" parent="." unique_id=175892842]
+layout_mode = 0
+offset_right = 18.0
+offset_bottom = 8.0
+theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("1_nw0qg")
+text = "00/99"
+label_settings = SubResource("LabelSettings_qti4y")
+horizontal_alignment = 1
+uppercase = true
