@@ -34,6 +34,8 @@ var current_health: float = 100.0:
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var click_me: Control = $ClickMe
 @onready var click_me_cursor: Sprite2D = $ClickMeCursor
+@onready var powers_holder: Node = $Powers
+@onready var shield_component: ShieldComponent = $ShieldComponent
 
 
 func _ready() -> void:
@@ -57,7 +59,6 @@ func _on_damage_done(amount: int) -> void:
 	level_damage_done += amount
 
 func _on_currency_gained(amount: int, type_title: String="money") -> void:
-	print(type_title)
 	if type_title == "money":
 		level_money += amount
 		SaveLoad.SaveFileData.money +=  amount
@@ -95,6 +96,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func damage_player(damage_amount: int) -> void:
+	if shield_component.shield_amount > 0:
+		#shield_component.shield_amount -= 1
+		Events.shield_damaged.emit()
+		return
+
 	level_damage_taken += damage_amount
 
 	current_health -= damage_amount
@@ -103,6 +109,7 @@ func damage_player(damage_amount: int) -> void:
 	if current_health <= 0:
 		die()
 
+	print("Damage take %d"%damage_amount)
 	Events.damage_taken.emit(damage_amount)
 
 func die()-> void:

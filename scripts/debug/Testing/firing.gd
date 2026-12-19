@@ -138,9 +138,12 @@ func _create_bullet(bullet_index: int, total_bullets: int, charge) -> void:
 		spawn_pos.x += (bullet_index + center_offset) * spawn_offset
 
 
-	bullet.damage = bullet_strength
+	bullet.damage = bullet_strength * bullet.damage
 	bullet.global_position = spawn_pos
 	get_tree().current_scene.find_child("Pausable").add_child(bullet)
+
+	#Power interactions
+	Events.power_player_shoot.emit(bullet)
 
 func _check_charge_lock():
 	can_charge = PlayerManager.current_stats.can_charge

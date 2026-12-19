@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dxlwnl1q0vhc1"]
+
+[ext_resource type="Script" uid="uid://dmyd8ad4oqlw2" path="res://scenes/Components/Power Components/power_component.gd" id="1_hw2ns"]
+
+[node name="PowerComponent" type="Node" unique_id=391345535]
+script = ExtResource("1_hw2ns")

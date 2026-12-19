@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://brapome2gty4y"]
 
-[ext_resource type="Script" uid="uid://b50x3f3dupsnu" path="res://resources/TalentTree(Old)/script/talent_tree.gd" id="1_df5hi"]
+[ext_resource type="Script" uid="uid://b50x3f3dupsnu" path="res://resources/TalentTree [Deprecated]/script/talent_tree.gd" id="1_df5hi"]
 [ext_resource type="PackedScene" uid="uid://cd5t621s5krvm" path="res://scenes/UI/New Talent Tree/talent_icon.tscn" id="2_d4vhp"]
-[ext_resource type="StyleBox" uid="uid://1xn6n3l6dld8" path="res://resources/TalentTree(Old)/resources/talent_icon_style.tres" id="3_d4vhp"]
-[ext_resource type="Resource" uid="uid://cv0d8er5bjxtu" path="res://resources/TalentTree(Old)/resources/talent1.tres" id="4_jfflu"]
-[ext_resource type="Resource" uid="uid://brj6foyxes1l5" path="res://resources/TalentTree(Old)/resources/talent2.tres" id="5_t6dtk"]
-[ext_resource type="Resource" uid="uid://khoudq053bw3" path="res://resources/TalentTree(Old)/resources/talent3.tres" id="5_vxbqa"]
-[ext_resource type="Resource" uid="uid://bulw6hmdqgpav" path="res://resources/TalentTree(Old)/resources/talent4.tres" id="6_t6dtk"]
-[ext_resource type="Resource" uid="uid://coidr15rhs3vk" path="res://resources/TalentTree(Old)/resources/talent6.tres" id="8_jfflu"]
+[ext_resource type="StyleBox" uid="uid://1xn6n3l6dld8" path="res://resources/TalentTree [Deprecated]/resources/talent_icon_style.tres" id="3_d4vhp"]
+[ext_resource type="Resource" path="res://resources/TalentTree(Old)/resources/talent1.tres" id="4_jfflu"]
+[ext_resource type="Resource" path="res://resources/TalentTree(Old)/resources/talent2.tres" id="5_t6dtk"]
+[ext_resource type="Resource" uid="uid://khoudq053bw3" path="res://resources/TalentTree [Deprecated]/resources/talent3.tres" id="5_vxbqa"]
+[ext_resource type="Resource" path="res://resources/TalentTree(Old)/resources/talent4.tres" id="6_t6dtk"]
+[ext_resource type="Resource" uid="uid://coidr15rhs3vk" path="res://resources/TalentTree [Deprecated]/resources/talent6.tres" id="8_jfflu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vdfbx"]
 

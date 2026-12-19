@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://b6f0873uw2us1"]
+
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="1_fvlfo"]
+[ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_idp42"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gnl3"]
+atlas = ExtResource("1_idp42")
+region = Rect2(128, 0, 16, 20)
+
+[resource]
+script = ExtResource("1_fvlfo")
+power_name = "Ball Lighting"
+id = "bouncing_lighting"
+icon = SubResource("AtlasTexture_5gnl3")
+tooltip = "[color=\"F4EDA4\"]Ball Lighting[/color]
+Charged shots now bounce and return. Catching the ball will regain battery"
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

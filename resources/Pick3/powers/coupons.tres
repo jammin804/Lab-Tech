@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://imrcif2hqbkn"]
+
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="1_sg3rf"]
+
+[resource]
+script = ExtResource("1_sg3rf")
+power_name = "Coupons"
+id = "coupons"
+description = "50% off on shop purchases"
+tooltip = "[color=\"F4EDA4\"]Coupons[/color]
+50% off on shop purchases."
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

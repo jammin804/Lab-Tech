@@ -9,6 +9,8 @@ extends Node2D
 @export_category("Debug Varibles")
 @export var toggle_debug : bool = false
 
+@export var save_component: SaveComponenet
+
 @export_category("Energy Resource")
 @export var current_energy: int
 @export var max_energy: int
@@ -55,8 +57,6 @@ var is_game_over: bool = false
 @onready var quit_btn: UI_Button = %QuitBtn
 @onready var lab_bgm: AudioStreamPlayer2D = %LabBGM
 
-
-#TODO I have alot of repeated code in each level
 
 
 func _ready() -> void:
@@ -135,6 +135,8 @@ func toggle_pause() -> void:
 
 func _on_battle_btn_pressed() -> void:
 	#TODO [For Level Increment Branch] 11/13 Make sure this goes to the proper zone and sub level
+	save_component.save_data = SaveGame.new()
+	save_component._save_game()
 	LevelTransition.change_scene_to(level)
 
 #region Settins and UI signals

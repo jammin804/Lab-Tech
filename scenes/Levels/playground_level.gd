@@ -3,7 +3,7 @@ extends Node
 
 enum Row {TOP_ROW, BOTTOM_ROW}
 
-@export var level_info : Levels
+@export var level_info : Level
 @export var enemy_scene: PackedScene
 @export var enemies_remaining_label: Label
 @export var spawns_remaining_label: Label
@@ -77,10 +77,10 @@ func _spawn_enemy() -> void:
 
 	if bottom_spawn_point.global_position.y == new_enemy.global_position.y: #bottom row
 		current_row = 1
-		print("On Bottom Row")
+		#print("On Bottom Row")
 	elif top_spawn_point.global_position.y == new_enemy.global_position.y:
 		current_row = 0
-		print("On Top Row")
+		#print("On Top Row")
 
 	if enemies_to_spawn != 0:
 		$Pausable/Timer.start()
@@ -152,19 +152,28 @@ func _check_win_condition():
 		is_win_condition_met = false
 		#TODO Setup punishment: Lose life/lose resource/ lose upgrade
 		Globals.player_lives -= 1
-		print("Number of lives left", Globals.player_lives)
+		#print("Number of lives left", Globals.player_lives)
 		Events.win_condition_fail.emit()
 		#play animation to show number (or array of hearts) then choose the last heart and show heart break animation
 		if Globals.player_lives <= 0:
 			get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-	print("Win condition ", is_win_condition_met)
+	#print("Win condition ", is_win_condition_met)
 
 
 func _on_enemy_queue_free() -> void:
 	enemies_destoryed += 1
-	print("Enemy destroyed ", enemies_destoryed, " out of ", total_num_of_enemies_in_level)
+	#print("Enemy destroyed ", enemies_destoryed, " out of ", total_num_of_enemies_in_level)
 	if enemies_destoryed == total_num_of_enemies_in_level:
-		print("Start checking process")
+		#print("Start checking process")
 		_check_win_condition()
 	#else:
 		#print("Start losing process")
+
+
+func _on_add_shield_button_pressed() -> void:
+	PlayerManager.current_stats.shields += 1
+	Events.shield_added.emit()
+
+
+func _on_damage_player_button_pressed() -> void:
+	player.damage_player(10)

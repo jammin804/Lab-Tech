@@ -1,6 +1,7 @@
 class_name SaveGame
 extends Resource
 
+
 const SAVE_PATH := "user://savegame.tres"
 
 @export var player_stats: PlayerStats

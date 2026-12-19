@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://cnqenvbl02m5j"]
+
+[ext_resource type="PackedScene" uid="uid://bdpkpuifyj84f" path="res://scenes/Components/Power Components/rampage_power.tscn" id="1_y7n5g"]
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_rf6vh"]
+
+[resource]
+script = ExtResource("2_rf6vh")
+power_name = "Rampage"
+id = "rampage"
+tooltip = "[color=\"F4EDA4\"]+1 Damage[/color]
+Take 1 damage when you hurt and enemy but heal 3 when killed"
+power = ExtResource("1_y7n5g")
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

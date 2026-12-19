@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="9_ee40u"]
 [ext_resource type="Texture2D" uid="uid://brvmjalwweco2" path="res://assets/ui/hud/Sprite-0001.png" id="10_at3uw"]
 [ext_resource type="PackedScene" uid="uid://c05bbuyxhk1d2" path="res://scenes/Components/money_component.tscn" id="10_nnxls"]
+[ext_resource type="PackedScene" uid="uid://dddhtvp84a2bk" path="res://scenes/Components/shield_component.tscn" id="12_nnxls"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_db7qb"]
 shader = ExtResource("1_ghd54")
@@ -178,6 +179,7 @@ sprite_frames = SubResource("SpriteFrames_xvrsg")
 animation = &"Fire"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1709502202]
+visible = false
 position = Vector2(-1, 6)
 shape = SubResource("CapsuleShape2D_qti4y")
 
@@ -216,11 +218,13 @@ offset_bottom = 31.0
 libraries/ = SubResource("AnimationLibrary_at3uw")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1930259567]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1936104452]
 shape = SubResource("CircleShape2D_qti4y")
 
 [node name="Magnet" type="Area2D" parent="." unique_id=25157887]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Magnet" unique_id=968443923]
 position = Vector2(6, 0)
@@ -246,7 +250,12 @@ label_settings = SubResource("LabelSettings_qti4y")
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Money" parent="." unique_id=927207472 instance=ExtResource("10_nnxls")]
+[node name="MoneyComponent" parent="." unique_id=927207472 instance=ExtResource("10_nnxls")]
+visible = false
+offset_left = 17.0
+offset_top = -15.0
+offset_right = 17.0
+offset_bottom = -15.0
 
 [node name="ClickMeCursor" type="Sprite2D" parent="." unique_id=727552001]
 position = Vector2(0, -23)
@@ -257,6 +266,12 @@ texture = SubResource("AtlasTexture_nnxls")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=650157752]
 libraries/ = SubResource("AnimationLibrary_j5hlq")
 autoplay = &"bounce"
+
+[node name="PowerHandler" type="Node" parent="." unique_id=1158268758]
+
+[node name="ShieldComponent" parent="." unique_id=283591461 instance=ExtResource("12_nnxls")]
+position = Vector2(0, 7)
+scale = Vector2(2, 2)
 
 [connection signal="drain_battery" from="FiringComponent" to="." method="_on_firing_component_drain_battery"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

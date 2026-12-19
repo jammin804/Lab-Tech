@@ -1,5 +1,6 @@
 extends Node
 
+#DEPRECATED Save. Need to Remove
 const save_location = "user://SaveFile.tres"
 
 var SaveFileData : SaveDataResource = SaveDataResource.new()
@@ -17,7 +18,6 @@ func _save():
 func _load():
 	if FileAccess.file_exists(save_location):
 		SaveFileData = ResourceLoader.load(save_location).duplicate(true)
-		#print("Save File Data", SaveFileData)
 
 func _reset_save_file():
 	SaveFileData = SaveDataResource.new()

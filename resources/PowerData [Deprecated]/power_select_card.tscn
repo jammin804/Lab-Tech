@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://scut4tlibmj7"]
+
+[ext_resource type="Script" uid="uid://bu4r5ct77b1em" path="res://resources/PowerData [Deprecated]/power_select_card.gd" id="1_dibq7"]
+[ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_esnic"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yetrr"]
+bg_color = Color(0.14328164, 0.11628904, 0.3735965, 0.39215687)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.6850721, 0.75401115, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_size = 1
+shadow_offset = Vector2(0, -0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6d80h"]
+atlas = ExtResource("1_esnic")
+region = Rect2(16, 0, 16, 20)
+
+[node name="PowerSelectCard" type="Panel" unique_id=1698512771]
+custom_minimum_size = Vector2(50, 70)
+theme_override_styles/panel = SubResource("StyleBoxFlat_yetrr")
+script = ExtResource("1_dibq7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1801871639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer" unique_id=215536647]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 3
+
+[node name="UpgradeNameLabel" type="Label" parent="VBoxContainer/MarginContainer2" unique_id=2114205793]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 6
+text = "burning bullets"
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=634349675]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 1
+
+[node name="UpgradeIcon" type="TextureRect" parent="VBoxContainer/MarginContainer" unique_id=761424840]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 13)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_6d80h")
+stretch_mode = 3
+
+[node name="MarginContainer3" type="MarginContainer" parent="VBoxContainer" unique_id=1599004895]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 3
+
+[node name="UpgradeDescriptionLabel" type="Label" parent="VBoxContainer/MarginContainer3" unique_id=1809649849]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+theme_override_constants/line_spacing = -1
+theme_override_font_sizes/font_size = 5
+text = "+10% Chance to stun the enemy"
+autowrap_mode = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

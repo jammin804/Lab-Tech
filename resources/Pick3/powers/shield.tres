@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://cvt3vjttwjfrn"]
+
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="1_xshco"]
+
+[resource]
+script = ExtResource("1_xshco")
+power_name = "Shield"
+id = "shield"
+tooltip = "[color=\"F4EDA4\"]Shield[/color]
+Takes 1 instance of damage for player. Resets at the start of battle."
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

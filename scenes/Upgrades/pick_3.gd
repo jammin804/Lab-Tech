@@ -1,14 +1,37 @@
 extends Control
 
-@onready var pick3_card_container: HBoxContainer = %HBoxContainer
-@onready var upgrade_has_been_selected: PanelContainer = $UpgradeSelected
+@export var upgrade_array : Array[UpgradeResource]
 
 var can_select: bool = true
 
+@onready var pick3_card_container: HBoxContainer = %HBoxContainer
+@onready var upgrade_has_been_selected: PanelContainer = $UpgradeSelected
+@onready var power_container: HBoxContainer = %PowerContainer
+
+@onready var panel: UpgradeCard = $HBoxContainer/Panel
+@onready var panel_2: UpgradeCard = $HBoxContainer/Panel2
+@onready var panel_3: UpgradeCard = $HBoxContainer/Panel3
+
 func _ready() -> void:
+	#upgrade_array.shuffle() Commented out for testing
+	var upgrade_index = 0
+	for upgrade in upgrade_array:
+		if upgrade.upgrade_picked == true:
+			print("This %s was already selected. Pop and move to the next array"%upgrade.upgrade_name)
+			upgrade_array.pop_at(upgrade_index)
+		upgrade_index += 1
+
+	panel.upgrade_resource = upgrade_array[0]
+	panel_2.upgrade_resource = upgrade_array[1]
+	panel_3.upgrade_resource = upgrade_array[2]
+
+	panel.setup()
+	panel_2.setup()
+	panel_3.setup()
+
+
 	for node:UpgradeCard in pick3_card_container.get_children():
 		node.upgrade_selected.connect(_on_upgrade_selected)
-	print("Is pick 3 visible? ", pick3_card_container.visible)
 
 func _input(event: InputEvent) -> void:
 	var mouse_pos = get_global_mouse_position()

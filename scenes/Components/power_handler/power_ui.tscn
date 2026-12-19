@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dx1bp62026cci"]
+
+[ext_resource type="Script" uid="uid://cadqp0lsm6mt4" path="res://scenes/Components/power_handler/power_ui.gd" id="1_1tg8b"]
+[ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_tuhmo"]
+[ext_resource type="Resource" uid="uid://c1bptv228lone" path="res://resources/Pick3/powers/roomba.tres" id="2_vyenh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qti4y"]
+atlas = ExtResource("1_tuhmo")
+region = Rect2(64, 20, 16, 20)
+
+[node name="PowerUI" type="Control" unique_id=2103572347]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_1tg8b")
+power = ExtResource("2_vyenh")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1623330751]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+texture = SubResource("AtlasTexture_qti4y")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=915550534]
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

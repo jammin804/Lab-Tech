@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://bjcskx8frdhxt"]
+
+[ext_resource type="PackedScene" uid="uid://boiln8hak346g" path="res://scenes/Components/Power Components/damage_up.tscn" id="1_exyh8"]
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_bbnqf"]
+
+[resource]
+script = ExtResource("2_bbnqf")
+power_name = "+1 Damage"
+id = "plus_one_dmage"
+tooltip = "[color=\"F4EDA4\"]+1 Damage[/color]
+Increase Blaster Damage by 1"
+power = ExtResource("1_exyh8")
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

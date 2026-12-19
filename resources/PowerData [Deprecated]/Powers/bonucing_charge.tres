@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://2ffkex6xockx"]
+
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="1_3kopb"]
+
+[resource]
+script = ExtResource("1_3kopb")
+title = "Bouncing Charge Shot"
+description = "Boomrang Charge shot"
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

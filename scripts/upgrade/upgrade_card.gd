@@ -3,7 +3,7 @@ extends Panel
 
 
 signal upgrade_selected
-@export var upgrade_resource: UpgradeResource
+var upgrade_resource: UpgradeResource
 
 var stat: float
 var animation_tween: Tween
@@ -17,19 +17,20 @@ var un_hover_animation_length: float = 0.1
 
 
 func _ready() -> void:
-	upgrade_name_label.text = upgrade_resource.upgrade_name
-	upgrade_description_label.text = upgrade_resource.upgrade_description
-	upgrade_icon.texture = upgrade_resource.icon
-	stat = upgrade_resource.stat
 
 	pivot_offset_ratio = Vector2.ONE / 2.0
 
 func apply_upgrade():
 
 	PlayerManager.add_upgrade(upgrade_resource.upgrade, upgrade_resource.stat)
-
+	upgrade_resource.upgrade_picked = true
 	upgrade_selected.emit()
 
+func setup() -> void:
+	upgrade_name_label.text = upgrade_resource.upgrade_name
+	upgrade_description_label.text = upgrade_resource.upgrade_description
+	upgrade_icon.texture = upgrade_resource.icon
+	stat = upgrade_resource.stat
 
 func _on_mouse_entered() -> void:
 	if animation_tween:

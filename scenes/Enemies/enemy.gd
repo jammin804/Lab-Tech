@@ -174,11 +174,15 @@ func take_damage(incoming_damage: float, incoming_element:WeaponData.Element) ->
 
 
 	Events.damage_dealt.emit(incoming_damage)
+	Events.power_enemy_hurt.emit(self)
+
 
 func destroy():
 	is_dead = true
 
 	Events.enemy_died.emit()
+	#Power Interactions
+	Events.power_enemy_killed.emit(self)
 
 	enemy_sprite.stop()
 	enemy_sprite.hide()

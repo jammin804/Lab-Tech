@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Money" format=3 uid="uid://cijb5gtc0j2gm"]
+
+[ext_resource type="Texture2D" uid="uid://bykyfkons0nlg" path="res://assets/props/MegaCretCurrency-Sheet.png" id="1_f8p3t"]
+[ext_resource type="Script" uid="uid://bbvv5j22bh1rk" path="res://resources/CurrencyData/money.gd" id="2_ouedn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usfyd"]
+atlas = ExtResource("1_f8p3t")
+region = Rect2(10, 10, 12, 12)
+
+[resource]
+script = ExtResource("2_ouedn")
+money = 20
+title = "Money"
+icon = SubResource("AtlasTexture_usfyd")
+description = "Currency to upgrade items"
+metadata/_custom_type_script = "uid://bbvv5j22bh1rk"

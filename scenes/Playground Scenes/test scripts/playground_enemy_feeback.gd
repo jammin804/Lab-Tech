@@ -7,6 +7,5 @@ func _on_button_pressed() -> void:
 
 
 func _on_money_increase_pressed() -> void:
-
 	amount += 9
 	Events.increase_currency.emit(amount)

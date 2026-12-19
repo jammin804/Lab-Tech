@@ -14,4 +14,5 @@ upgrade_name = "Charge Rate I"
 upgrade_description = "Reduce charge rate by 5%"
 upgrade = 6
 stat = 5.0
+upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

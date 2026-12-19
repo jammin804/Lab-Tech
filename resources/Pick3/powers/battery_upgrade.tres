@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://hiwwdrvtr1x8"]
+
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="1_8be55"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3htif"]
+
+[resource]
+script = ExtResource("1_8be55")
+power_name = "Battery Upgrade"
+id = "battery_upgrade"
+icon = SubResource("AtlasTexture_3htif")
+tooltip = "[color=\"F4EDA4\"]Battery Upgrade[/color]
+Add 1 additional battery cell to use for charging your blaster."
+upgrade = 5
+stat = 1.0
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

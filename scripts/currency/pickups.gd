@@ -2,7 +2,7 @@ class_name Pickup
 extends Area2D
 
 #POLISH 11/20 Have the currency explode from enemy using particles and have them magentize to player and increase the money, similar to Well Dweller
-@export var type : Currency:
+@export var type : Money:
 	set(value):
 		type = value
 @export var player_reference : PlayerNew
@@ -17,16 +17,20 @@ var can_click: bool = false
 var is_sound_just_played: bool = false
 
 @onready var pickup_sfx: AudioStreamPlayer = %PickupSFX
-@onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var money_sprite: Sprite2D = $MoneySprite
 
 func _ready() -> void:
 	if not player_reference:
 		player_reference = get_tree().get_first_node_in_group("player") as PlayerNew
 
+	money_amount = type.money
+	money_sprite.texture = type.icon
+
 	#Initalizing Signals
 	Events.update_curreny_amount.connect(_on_update_currency)
 	animation_player.play("bounce")
+
 
 func _process(delta: float) -> void:
 	if player_reference and player_reference.is_magnetize == true:
@@ -45,7 +49,6 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	var currency_name = type.resource_path.get_file().trim_suffix(".tres")
 
-	#print("Currency name ", currency_name)
 	if area.name == "Magnet":
 		if currency_name == "money":
 			Events.increase_currency.emit(type.money, type.title)
@@ -55,13 +58,13 @@ func _on_area_entered(area: Area2D) -> void:
 			Events.increase_currency.emit(type.scraps, type.title)
 
 		queue_free()
-		#print("Type is " + currency_name)
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if can_click and is_sound_just_played == false:
-			Events.increase_currency.emit(type.money, money_amount)
+			Events.increase_currency.emit(money_amount)
+
 			play_sfx()
 
 
@@ -84,8 +87,6 @@ func _on_mouse_exited() -> void:
 func play_sfx():
 	pickup_sfx.play()
 	is_sound_just_played = true
-
-	#self.queue_free()
 
 
 func _on_pickup_sfx_finished() -> void:

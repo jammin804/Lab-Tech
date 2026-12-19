@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://747s7gy6t1w7"]
+
+[ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_4bj1a"]
+[ext_resource type="Script" uid="uid://7pod45ky1nt3" path="res://resources/Pick3/upgrade_resource.gd" id="2_0vwyd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bj1a"]
+atlas = ExtResource("1_4bj1a")
+region = Rect2(128, 20, 16, 20)
+
+[resource]
+script = ExtResource("2_0vwyd")
+icon = SubResource("AtlasTexture_4bj1a")
+upgrade_name = "Roomba"
+upgrade_description = "+10% Chance to stun the enemy"
+upgrade = 10
+upgrade_picked = true
+metadata/_custom_type_script = "uid://7pod45ky1nt3"

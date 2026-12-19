@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://c1bptv228lone"]
+
+[ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_j6jgt"]
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_3b0uh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13uoy"]
+atlas = ExtResource("1_j6jgt")
+region = Rect2(128, 20, 16, 20)
+
+[resource]
+script = ExtResource("2_3b0uh")
+power_name = "Roomba"
+id = "roomba"
+icon = SubResource("AtlasTexture_13uoy")
+tooltip = "[color=\"F4EDA4\"]Roomba[/color]
+At the start of turn, you will deploy a roomba that will gather all loss curreny in lane."
+metadata/_custom_type_script = "uid://bafva4cl5nlnq"

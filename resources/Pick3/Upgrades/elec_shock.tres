@@ -12,5 +12,6 @@ script = ExtResource("2_87hj3")
 icon = SubResource("AtlasTexture_d4dvf")
 upgrade_name = "Electro Shock"
 upgrade_description = "+10% Chance to stun the enemy"
-upgrade = 5
+upgrade = 4
+upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

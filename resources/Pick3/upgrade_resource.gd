@@ -6,5 +6,6 @@ extends Resource
 @export var upgrade_description: String
 @export var upgrade: PlayerStats.upgrades
 @export var stat: float
-
+@export var activate_passive: bool
+@export var upgrade_picked: bool = false
 #TODO 11/12: Add 2 more upgrades and add the functionality to queue free the selection and apply the updgrades

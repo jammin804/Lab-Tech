@@ -16,17 +16,7 @@ func _ready() -> void:
 func save_player_state(player) -> void:
 	current_health_cache = player.current_health
 
-#func load_player_state(player) -> void:
-	#if should_restore_player or current_health_cache < 0:
-		## Full restore context (Upgrade Scene or first loade)
-		#player.current_health = player.max_health
-		#should_restore_player = false
-	#else:
-		#player.current_health = current_health_cache
-
 func add_upgrade(upgrade, stats):
-	print("Current stats: ", PlayerManager.current_stats.damage_multipler)
-	#for stat in current_stats
 
 	match upgrade:
 		PlayerManager.current_stats.upgrades.ADD_DAMAGE:
@@ -39,19 +29,21 @@ func add_upgrade(upgrade, stats):
 			current_stats.addHealth += stats
 		PlayerManager.current_stats.upgrades.REDUCE_CHARGE_RATE:
 			PlayerManager.current_stats.charge_rate += stats
-		#PlayerManager.current_stats.upgrades.ADD_ENEMY:
+		PlayerManager.current_stats.upgrades.ADD_SHIELD:
+			PlayerManager.current_stats.shields += stats
 
-	if upgrade == PlayerManager.current_stats.upgrades.ADD_DAMAGE:
-		PlayerManager.current_stats.power += stats
-	elif upgrade == current_stats.upgrades.ADD_ATTACK_SPEED:
-		current_stats.attackSpeedMulti += stats
-	elif upgrade == current_stats.upgrades.ADD_BULLET:
-		current_stats.bullets += stats
-	elif upgrade == current_stats.upgrades.ADD_HEALTH:
-		current_stats.addHealth += stats
-	elif upgrade == PlayerManager.current_stats.upgrades.REDUCE_CHARGE_RATE:
-		PlayerManager.current_stats.charge_rate += stats
-	#elif upgrade
+#Is this a duplicate?
+	#if upgrade == PlayerManager.current_stats.upgrades.ADD_DAMAGE:
+		#PlayerManager.current_stats.power += stats
+	#elif upgrade == current_stats.upgrades.ADD_ATTACK_SPEED:
+		#current_stats.attackSpeedMulti += stats
+	#elif upgrade == current_stats.upgrades.ADD_BULLET:
+		#current_stats.bullets += stats
+	#elif upgrade == current_stats.upgrades.ADD_HEALTH:
+		#current_stats.addHealth += stats
+	#elif upgrade == PlayerManager.current_stats.upgrades.REDUCE_CHARGE_RATE:
+		#PlayerManager.current_stats.charge_rate += stats
+	##elif upgrade
 
 	print("Stats after upgrade ", PlayerManager.current_stats.damage_multipler)
 

@@ -6,7 +6,7 @@ signal wave_completed(current_wave: int)
 signal boss_health_changed(new_health: int, max_health: int)
 signal screen_shake_requested(intensity: float, duration: float)
 
-signal enemy_died
+signal enemy_died()
 signal pause_auto_actions
 signal level_complete
 signal show_result_screen(enemies_killed:int, damage_done:int, damage_taken:int, money_earned:int, scraps_earned:int, cores_earned:int, success:String, grade:int)
@@ -34,5 +34,11 @@ signal share_current_scene_name(scene_name: String)
 signal update_curreny_amount(amount: int)
 signal increase_currency(item_name : String, amount : int)
 
+#Powers Interactions
+signal power_enemy_killed(body: Enemy)
+signal power_enemy_hurt(body: Enemy)
+signal power_player_shoot(bullet: Projectile)
+signal shield_added
+signal shield_damaged
 
 var target_talent_tab : int = 0

@@ -134,8 +134,6 @@ func _on_return_pressed ()-> void:
 
 
 func _on_return_btn_pressed() -> void:
-	#print("clicking return")
-
 
 	update_wave_data()
 	get_tree().paused = false

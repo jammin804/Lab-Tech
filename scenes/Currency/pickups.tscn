@@ -17,6 +17,10 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/number_of_images = Vector2(1, 1)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5m6i"]
+atlas = ExtResource("2_blfsk")
+region = Rect2(42, 10, 12, 12)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ouy44"]
 atlas = ExtResource("2_blfsk")
 region = Rect2(0, 0, 32, 32)
@@ -89,13 +93,19 @@ script = ExtResource("1_fjgk1")
 type = ExtResource("2_m4pjf")
 shader_material = SubResource("ShaderMaterial_ib7x1")
 
+[node name="MoneySprite" type="Sprite2D" parent="." unique_id=697947710]
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_s5m6i")
+
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=942734185]
+visible = false
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_c3q8q")
 frame = 1
 speed_scale = 0.1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418574200]
+visible = false
 shape = SubResource("CircleShape2D_goy34")
 
 [node name="ImpulseComponent" parent="." unique_id=1111081155 node_paths=PackedStringArray("pickups") instance=ExtResource("6_1ofta")]

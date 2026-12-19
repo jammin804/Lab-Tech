@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bdpkpuifyj84f"]
+
+[ext_resource type="Script" uid="uid://c7ijmdl1oycf6" path="res://scenes/Components/Power Components/rampage_power.gd" id="1_j3o12"]
+
+[node name="RampagePower" type="Node" unique_id=74927952]
+script = ExtResource("1_j3o12")
+metadata/_custom_type_script = "uid://dmyd8ad4oqlw2"

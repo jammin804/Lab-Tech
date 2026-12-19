@@ -10,6 +10,7 @@ var total_levels : int = 3
 var zone: int = 1
 var zones_unlocked: int = 1
 var total_zones: int = 5
+var money : int = 0
 
 
 var can_screenshake : bool = true #When damage or upgrade is at a certian level screen shake

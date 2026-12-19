@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dmf8iyt18assc"]
+
+[ext_resource type="Script" uid="uid://c6h3dw1y41072" path="res://scenes/UI/SelectPowers/select_powers_ui.gd" id="1_tyoax"]
+[ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_i1h0b"]
+[ext_resource type="PackedScene" uid="uid://scut4tlibmj7" path="res://resources/PowerData [Deprecated]/power_select_card.tscn" id="2_mttqd"]
+[ext_resource type="Resource" uid="uid://bjcskx8frdhxt" path="res://resources/Pick3/powers/damage_up.tres" id="3_yetrr"]
+[ext_resource type="Resource" uid="uid://2ffkex6xockx" path="res://resources/PowerData [Deprecated]/Powers/bonucing_charge.tres" id="4_ossg2"]
+[ext_resource type="Resource" uid="uid://yjtw1p3l7kus" path="res://resources/Pick3/powers/stunning_bullet.tres" id="5_fjujr"]
+[ext_resource type="Resource" uid="uid://cnqenvbl02m5j" path="res://resources/Pick3/powers/rampage.tres" id="6_ossg2"]
+
+[node name="SelectPowersUI" type="Control" unique_id=1278922412]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tyoax")
+power_array = Array[ExtResource("2_i1h0b")]([ExtResource("3_yetrr"), ExtResource("4_ossg2"), ExtResource("5_fjujr"), ExtResource("6_ossg2")])
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=214384942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=782134269]
+layout_mode = 2
+
+[node name="PowerSelectCard" parent="CenterContainer/HBoxContainer" unique_id=1698512771 instance=ExtResource("2_mttqd")]
+unique_name_in_owner = true
+layout_mode = 2
+info = ExtResource("3_yetrr")
+
+[node name="PowerSelectCard2" parent="CenterContainer/HBoxContainer" unique_id=838433261 instance=ExtResource("2_mttqd")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PowerSelectCard3" parent="CenterContainer/HBoxContainer" unique_id=919268905 instance=ExtResource("2_mttqd")]
+unique_name_in_owner = true
+layout_mode = 2

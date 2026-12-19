@@ -20,7 +20,7 @@ func _save_game() -> void:
 	#save_data.upgrades = upgrade_handler.get_all_upgrades() #TODO Add upgrades handler
 	save_data.levels = Globals.level
 	save_data.zones = Globals.zone
-	#save_data.money = Globals.mon
+	save_data.money = Globals.money
 
 	#tutorial info
 	save_data.player_has_been_clicked = Globals.player_has_been_clicked
@@ -39,6 +39,7 @@ func _load_game() -> void:
 	PlayerManager.current_stats.shields = save_data.current_shields
 	Globals.level = save_data.levels
 	Globals.zone = save_data.zones
+	Globals.money = save_data.money
 	#upgrade_handler.add_upgrades(save_data.upgrades)  #TODO Add upgrades handler
 
 	#tutorial info

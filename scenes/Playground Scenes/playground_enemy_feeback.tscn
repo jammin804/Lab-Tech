@@ -30,7 +30,6 @@ mouse_filter = 2
 theme = ExtResource("1_vn7cl")
 
 [node name="Player" parent="Pausable" unique_id=98801044 instance=ExtResource("1_pdspe")]
-visible = false
 position = Vector2(67, 135)
 
 [node name="Enemy2" parent="Pausable" unique_id=1965764076 instance=ExtResource("2_vn7cl")]
@@ -60,6 +59,7 @@ layout_mode = 2
 text = "money up"
 
 [node name="MoneyComponent" parent="." unique_id=927207472 instance=ExtResource("7_1jfuw")]
+visible = false
 offset_left = 146.0
 offset_top = 82.0
 offset_right = 146.0
