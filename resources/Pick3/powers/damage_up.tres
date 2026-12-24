@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://bjcskx8frdhxt"]
 
-[ext_resource type="PackedScene" uid="uid://boiln8hak346g" path="res://scenes/Components/Power Components/damage_up.tscn" id="1_exyh8"]
+[ext_resource type="PackedScene" uid="uid://boiln8hak346g" path="res://scenes/Components/Power Components [Deprecated]/damage_up.tscn" id="1_exyh8"]
 [ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_bbnqf"]
 
 [resource]

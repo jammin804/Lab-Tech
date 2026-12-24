@@ -12,6 +12,9 @@ var turret_damage = 2
 
 
 func _ready() -> void:
+	var drone_position = get_tree().get_first_node_in_group("attachment") as Marker2D
+	self.global_position = drone_position.global_position
+
 	Events.pause_auto_actions.connect(_stop_firing)
 	if shot_speed_timer.autostart == false:
 		shot_speed_timer.start()

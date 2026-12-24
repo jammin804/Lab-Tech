@@ -44,7 +44,7 @@ var is_game_over: bool = false
 #UI
 @onready var end_level_pop_up: CanvasLayer = %EndLevelPopUp
 @onready var skill_tree: Control = %SkillTree
-@onready var talent_menu_manager: TalentMenuManager = %TalentMenuManager
+#@onready var talent_menu_manager: TalentMenuManager = %TalentMenuManager
 @onready var upgrade_selection_menu: UpgradeSelectionMenu = %UpgradeSelectionMenu
 
 @onready var lab_gui: LabGui = %LabGui
@@ -85,11 +85,10 @@ func _ready() -> void:
 
 
 	LevelTransition.scene_loading_finished.connect(_on_scene_loading_finished)
-	#Events.return_from_level.connect(_update_wave_info)
 
 	zone_index = Globals.zone - 1
 
-	level = levels[zone_index]
+	level = levels[Globals.level]
 
 	zone_info = zones[zone_index]
 
@@ -109,7 +108,7 @@ func level_up():
 	Globals.previous_killed = 0
 
 func get_new_level() -> String:
-	return levels[zone_index]
+	return levels[Globals.level]
 
 
 func hide_menu() -> void:
@@ -196,8 +195,8 @@ func _on_zone_upgrade_btn_pressed() -> void:
 
 
 func open_upgrade_shop():
-	#upgrade_selection_menu.show() #TODO [DO NOT DELETE] this will be the new system in the future
-	talent_menu_manager.show()
+	upgrade_selection_menu.show() #TODO [DO NOT DELETE] this will be the new system in the future
+	#talent_menu_manager.show()
 
 
 func check_zone_index():

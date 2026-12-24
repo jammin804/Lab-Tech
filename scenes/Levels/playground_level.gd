@@ -171,9 +171,19 @@ func _on_enemy_queue_free() -> void:
 
 
 func _on_add_shield_button_pressed() -> void:
+	player.upgrade_manager.add_upgrade(Constants.upgrades.SHIELD)
 	PlayerManager.current_stats.shields += 1
-	Events.shield_added.emit()
+	#Events.shield_added.emit()
 
 
 func _on_damage_player_button_pressed() -> void:
 	player.damage_player(10)
+
+
+func _on_add_drone_button_pressed() -> void:
+	player.upgrade_manager.add_upgrade(Constants.upgrades.DRONE)
+
+
+func _on_add_shield_button_2_pressed() -> void:
+	player.upgrade_manager.add_upgrade(Constants.upgrades.SHIELD)
+	PlayerManager.current_stats.shields += 1

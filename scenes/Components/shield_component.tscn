@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://dddhtvp84a2bk"]
 
-[ext_resource type="Script" uid="uid://qv7inu2wxnwv" path="res://scenes/Components/shield_component.gd" id="1_pa7or"]
-[ext_resource type="Texture2D" uid="uid://btt7iex4c0cf0" path="res://assets/props/currency.png" id="2_assty"]
+[ext_resource type="Script" uid="uid://qv7inu2wxnwv" path="res://scenes/Components/shield_component.gd" id="1_esdi3"]
+[ext_resource type="Texture2D" uid="uid://btt7iex4c0cf0" path="res://assets/props/currency.png" id="2_dpjr4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qti4y"]
-atlas = ExtResource("2_assty")
+atlas = ExtResource("2_dpjr4")
 region = Rect2(99, 3, 26, 26)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s5m6i"]
 radius = 14.035668
 
 [node name="ShieldComponent" type="Area2D" unique_id=283591461]
-script = ExtResource("1_pa7or")
+script = ExtResource("1_esdi3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=269798619]
 texture = SubResource("AtlasTexture_qti4y")

@@ -8,7 +8,7 @@ var player_stats: PlayerStats
 
 func _ready() -> void:
 	player_stats = PlayerStats.new()
-
+	save_data = SaveGame.new()
 
 func _save_game() -> void:
 	save_data.player_lives = Globals.player_lives

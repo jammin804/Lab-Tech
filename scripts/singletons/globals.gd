@@ -1,5 +1,5 @@
-extends Node
 class_name Global
+extends Node
 
 var current_wave: int = 0
 var prev_wave: int = 0

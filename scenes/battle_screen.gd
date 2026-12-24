@@ -137,17 +137,14 @@ func _on_quit_btn_pressed() -> void:
 func _on_retreat_button_pressed() -> void:
 	LevelTransition.change_scene_to(lab)
 
-
 func _on_options_btn_pressed() -> void:
 	is_option_menu_open = true
 	settings_menu.visible = true
 	pause_menu.hide()
 
-
 func _reset_flags() -> void:
 	if is_result_screen_open == true:
 		is_result_screen_open = false
-
 
 func _update_enemy_counter() -> void:
 	enemies_defeated += 1
@@ -157,7 +154,6 @@ func _update_enemy_counter() -> void:
 
 	update_kill_counter()
 
-
 func _on_damage_done() -> void:
 	total_damage_done += 1
 
@@ -166,20 +162,16 @@ func _reset_level_stats() -> void:
 	total_damage_done = 0
 	total_player_damage_taken = 0
 
-
 func _on_player_damage_taken(amount: int) -> void:
 	total_player_damage_taken += amount
-
 
 func update_wave_counter(number_defeated: int):
 	enemies_to_defeat = %EnemySpawner.number_enemies_in_wave
 
 	enemies_in_wave_label.text = str(number_defeated) + "/" + str(enemies_to_defeat)
 
-
 func _on_currency_gained(amount: int) -> void:
 	total_money_gained += amount
-
 
 func _on_enemy_queue_free() -> void:
 	enemies_destoryed += 1
@@ -194,7 +186,7 @@ func _check_win_condition():
 		await get_tree().create_timer(1.0).timeout
 		#TODO [FUTURE - Risk Reward Branch] Setup reward: increment the level/amount of enemies destroyed for the lab scene
 		Globals.enemies_killed += enemies_defeated
-		if enemies_defeated > enemies_to_defeat:
+		if enemies_defeated > enemies_to_defeat: #TODO Remove because the player will be collecting the cores
 			total_cores_gained += 1
 			SaveLoad.SaveFileData.core += total_cores_gained
 

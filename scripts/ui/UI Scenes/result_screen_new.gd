@@ -15,8 +15,8 @@ var scene_name: String
 @onready var damage_done_label: Label = %DamageDoneLabel
 @onready var damage_taken_label: Label = %DamageTakenLabel
 @onready var money_collected_label: Label = %MoneyCollectedLabel
-@onready var scraps_collect_label: Label = %ScrapsCollectLabel
-@onready var cores_label: Label = %CoresLabel
+#@onready var scraps_collect_label: Label = %ScrapsCollectLabel
+#@onready var cores_label: Label = %CoresLabel #TODO Change with Money because cores will be the main currency
 @onready var letter_grade_label: Label = %LetterGradeLabel
 @onready var return_btn: Button = %ReturnBtn
 @onready var continue_btn: Button = %ContinueBtn
@@ -27,7 +27,9 @@ func _ready() -> void:
 
 	scene_name = get_tree().current_scene.name
 
-func setup(enemies:int, damage_done:int, damage_taken:int, money:int, scraps:int, cores:int, success: String = "vicotry", grade_index = "A")->void:
+func setup(enemies:int, damage_done:int, damage_taken:int, money:int, success: String = "vicotry")->void:
+
+	#cores:int, TODO: Switch with money because it will be the main currency
 	return_btn.hide()
 	continue_btn.hide()
 
@@ -38,15 +40,16 @@ func setup(enemies:int, damage_done:int, damage_taken:int, money:int, scraps:int
 	_set_damage_done_label(0)
 	_set_damage_taken_label(0)
 	_set_money_label(0)
-	_set_scraps_label(0)
-	_set_cores_label(0)
+	#_set_cores_label(0) #TODO Switch with Money because this will be the main currency
 	#_set_grade_label(0)
 	_set_total_label(0)
 
 	#_set_success_label(success)
-	_animate_counters(enemies, damage_done, damage_taken, money, scraps, cores, cash_total)
+	_animate_counters(enemies, damage_done, damage_taken, money, cash_total)
+	#cores, TODO: Switch with money because it will be the main currency
 
-func _animate_counters(target_enemies:int, target_damage_done:int, target_damage_taken:int, target_money:int, target_scraps:int, target_cores:int, target_cash_total: int):
+func _animate_counters(target_enemies:int, target_damage_done:int, target_damage_taken:int, target_money:int, target_cash_total: int):
+	#target_cores:int, TODO: Switch with money because it will be the main currency
 
 	var tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 
@@ -62,11 +65,10 @@ func _animate_counters(target_enemies:int, target_damage_done:int, target_damage
 
 	tween.tween_method(_set_money_label, 0, target_money, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	tween.tween_method(_set_scraps_label, 0, target_scraps, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	#tween.tween_method(_set_scraps_label, 0, target_scraps, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-	tween.tween_method(_set_cores_label, 0, target_cores, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	#tween.tween_method(_set_cores_label, 0, target_cores, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #TODO Switch with money label because this will be the main currency
 
-	#tween.tween_method(_set_grade_label, 0, target_grade_index, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	tween.chain()
 
@@ -76,7 +78,6 @@ func _animate_counters(target_enemies:int, target_damage_done:int, target_damage
 
 	tween.chain()
 	tween.tween_callback(_reveal_buttons)
-
 
 #region Setter Function Called by Tween
 func _set_enemy_label(value: int) -> void:
@@ -91,11 +92,11 @@ func _set_damage_taken_label(value: int) -> void:
 func _set_money_label(value: int) -> void:
 	money_collected_label.text = str(value)
 
-func _set_scraps_label(value: int) -> void:
-	scraps_collect_label.text = str(value)
+#func _set_scraps_label(value: int) -> void:
+	#scraps_collect_label.text = str(value)
 
-func _set_cores_label(value: int) -> void:
-	cores_label.text = str(value)
+#func _set_cores_label(value: int) -> void: #TODO Switch with Money label because this will be the main currency
+	#cores_label.text = str(value)
 
 func _set_success_label(value: String) -> void:
 	success_label.text = value
@@ -128,7 +129,7 @@ func _on_return_pressed ()-> void:
 	get_tree().paused = false
 
 	queue_free()
-
+	Globals.level += 1
 	LevelTransition.change_scene_to("res://scenes/lab.tscn")
 	update_wave_data()
 

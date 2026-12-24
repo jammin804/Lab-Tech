@@ -27,18 +27,20 @@ var current_health: float = 100.0:
 		current_health = clampf(value, 0.0, max_health)
 		health_changed.emit()
 
-@onready var canvas_layer: CanvasLayer = $CanvasLayer
+#@onready var canvas_layer: CanvasLayer = $CanvasLayer
 @onready var spark: Node2D = $Spark
 @onready var hit_flash_anim: AnimationPlayer = $HitFlashAnim
 @onready var firing_component: Firing = $FiringComponent
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var click_me: Control = $ClickMe
 @onready var click_me_cursor: Sprite2D = $ClickMeCursor
-@onready var powers_holder: Node = $Powers
+#@onready var powers_holder: Node = $Powers
 @onready var shield_component: ShieldComponent = $ShieldComponent
+@onready var upgrade_manager: UpgradeManager = $UpgradeManager
 
 
 func _ready() -> void:
+	#upgrade_manager.add_upgrade(Constants.upgrades.DRONE)
 
 	max_health = PlayerManager.current_stats.battery_tank_points
 
@@ -118,7 +120,8 @@ func die()-> void:
 	var grade: int = 0
 
 	await get_tree().create_timer(2.0).timeout
-	Events.show_result_screen.emit(level_enemies_killed, level_damage_done, level_damage_taken, level_money, level_scraps, level_cores, status, grade)
+	Events.show_result_screen.emit(level_enemies_killed, level_damage_done, level_damage_taken, level_money, status, grade)
+	#level_cores TODO: Replace money with cores because it will be the main currency
 	#POLISH [Polishing] Have Teleport Animation Like Megamnan
 	#battery_empty.emit()
 	await get_tree().create_timer(1.0).timeout
@@ -157,7 +160,13 @@ func _on_firing_component_drain_battery(amount: Variant) -> void:
 
 
 func _on_level_complete() -> void:
-	die()
+	#die()
+	Engine.time_scale = 0.5
+
+	var status = "Success"
+	#var grade = 0
+
+	Events.show_result_screen.emit(level_enemies_killed, level_damage_done, level_damage_taken, level_money, status)
 
 
 func check_if_player_has_been_clicked() -> void:

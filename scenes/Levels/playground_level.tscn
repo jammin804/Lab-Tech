@@ -392,20 +392,38 @@ offset_bottom = -46.0
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1660244803]
 offset_top = 30.0
-offset_right = 132.0
-offset_bottom = 82.0
+offset_right = 48.0
+offset_bottom = 64.0
 
 [node name="AddShieldButton" type="Button" parent="HBoxContainer" unique_id=195573671]
+visible = false
 layout_mode = 2
+theme_override_font_sizes/font_size = 6
 text = "Add Shield"
+alignment = 0
 
 [node name="DamagePlayerButton" type="Button" parent="HBoxContainer" unique_id=420095859]
 layout_mode = 2
+theme_override_font_sizes/font_size = 6
 text = "Damage Me"
+alignment = 0
+
+[node name="AddShieldButton2" type="Button" parent="HBoxContainer" unique_id=411779440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Add Shield"
+alignment = 0
+
+[node name="AddDroneButton" type="Button" parent="HBoxContainer" unique_id=1811676010]
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "Add Drone"
+alignment = 0
 
 [connection signal="body_entered" from="Pausable/SwitchCollision" to="." method="_on_switch_collision_body_entered"]
 [connection signal="timeout" from="Pausable/Timer" to="." method="_on_timer_timeout"]
-[connection signal="pressed" from="HBoxContainer/AddShieldButton" to="." method="_on_add_shield_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/DamagePlayerButton" to="." method="_on_damage_player_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/AddShieldButton2" to="." method="_on_add_shield_button_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/AddDroneButton" to="." method="_on_add_drone_button_pressed"]
 
 [editable path="UILayer/HUD/PlayerHUD/HUD"]

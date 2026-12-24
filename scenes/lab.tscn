@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://qj56axi37uo" path="res://assets/props/console_hover.png" id="9_eavsi"]
 [ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="9_kxeyc"]
 [ext_resource type="AudioStream" uid="uid://c4s1hjl635w5k" path="res://assets/music/bgm/Depressed (RT 1.875)/Chiptune Vol2 Depressed Main.wav" id="13_ds7rc"]
-[ext_resource type="PackedScene" uid="uid://sknra82q76tt" path="res://scenes/UI/New Talent Tree/talent_menu_manager.tscn" id="13_ijdgx"]
 [ext_resource type="AudioStream" uid="uid://c6pwf33mn2agb" path="res://assets/music/sfx/steam_hiss.wav" id="14_5tteu"]
 [ext_resource type="PackedScene" uid="uid://bd1e7fmt2sl4m" path="res://scenes/UI/settings_menu.tscn" id="17_eavsi"]
 [ext_resource type="Texture2D" uid="uid://b8h7y5diislmb" path="res://assets/ui/hud/Settigns.png" id="17_ftxkm"]
@@ -121,7 +120,7 @@ save_component = NodePath("SaveComponenet")
 pause_menu = NodePath("CanvasLayer/PauseMenu")
 settings_menu = NodePath("CanvasLayer/SettingsMenu")
 zones = Array[ExtResource("2_ijdgx")]([ExtResource("3_ftxkm"), ExtResource("4_xu0ho")])
-levels = Array[String](["uid://bdpj78s126rdu", "res://scenes/Levels/level_2.tscn"])
+levels = Array[String](["uid://bdpj78s126rdu", "uid://do04dr7koio2q", "uid://cir7vusp7dx7a"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472098651]
 process_mode = 3
@@ -319,12 +318,6 @@ texture_hover = SubResource("AtlasTexture_ffhs6")
 [node name="ZoneComplete" parent="CanvasLayer/Pausable" unique_id=1441511533 instance=ExtResource("22_kvhjj")]
 unique_name_in_owner = true
 visible = false
-layout_mode = 1
-
-[node name="TalentMenuManager" parent="CanvasLayer/Pausable" unique_id=491223868 instance=ExtResource("13_ijdgx")]
-unique_name_in_owner = true
-visible = false
-z_index = 2
 layout_mode = 1
 
 [node name="UpgradeSelectionMenu" parent="CanvasLayer/Pausable" unique_id=1680291744 instance=ExtResource("21_kxeyc")]

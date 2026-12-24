@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3lefx6wgraix"]
+
+[ext_resource type="Script" uid="uid://bnep734lswoha" path="res://scenes/Components/Power Components [Deprecated]/stun_bullet.gd" id="1_3tixc"]
+
+[node name="StunBullet" type="Node" unique_id=114051151]
+script = ExtResource("1_3tixc")

@@ -11,7 +11,7 @@
 [ext_resource type="FontFile" uid="uid://utb4hn11qnhy" path="res://font/m6x11.ttf" id="9_ee40u"]
 [ext_resource type="Texture2D" uid="uid://brvmjalwweco2" path="res://assets/ui/hud/Sprite-0001.png" id="10_at3uw"]
 [ext_resource type="PackedScene" uid="uid://c05bbuyxhk1d2" path="res://scenes/Components/money_component.tscn" id="10_nnxls"]
-[ext_resource type="PackedScene" uid="uid://dddhtvp84a2bk" path="res://scenes/Components/shield_component.tscn" id="12_nnxls"]
+[ext_resource type="Script" uid="uid://d1kr0eldiwq7a" path="res://scenes/Components/Power Components [Deprecated]/upgrade_manager.gd" id="12_nnxls"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_db7qb"]
 shader = ExtResource("1_ghd54")
@@ -198,7 +198,7 @@ player = NodePath("..")
 [node name="Muzzle" type="Marker2D" parent="." unique_id=495735376]
 position = Vector2(22, 1)
 
-[node name="Attachment" type="Marker2D" parent="." unique_id=715360608]
+[node name="Attachment" type="Marker2D" parent="." unique_id=715360608 groups=["attachment"]]
 position = Vector2(22, 17)
 
 [node name="ChargeProgressBarContainer" parent="." unique_id=1763728426 instance=ExtResource("6_s81oc")]
@@ -231,6 +231,7 @@ position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_ghd54")
 
 [node name="ClickMe" type="Control" parent="." unique_id=1949327354]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -19.0
@@ -258,6 +259,7 @@ offset_right = 17.0
 offset_bottom = -15.0
 
 [node name="ClickMeCursor" type="Sprite2D" parent="." unique_id=727552001]
+visible = false
 position = Vector2(0, -23)
 rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
@@ -269,9 +271,9 @@ autoplay = &"bounce"
 
 [node name="PowerHandler" type="Node" parent="." unique_id=1158268758]
 
-[node name="ShieldComponent" parent="." unique_id=283591461 instance=ExtResource("12_nnxls")]
-position = Vector2(0, 7)
-scale = Vector2(2, 2)
+[node name="UpgradeManager" type="Node" parent="." unique_id=1007455797]
+script = ExtResource("12_nnxls")
+metadata/_custom_type_script = "uid://d1kr0eldiwq7a"
 
 [connection signal="drain_battery" from="FiringComponent" to="." method="_on_firing_component_drain_battery"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

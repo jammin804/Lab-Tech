@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 
 func _handle_firing_inputs(delta: float) -> void:
 #Regular Fire Code
-	if Input.is_action_just_pressed("left_click") and shoot_cooldown_timer.is_stopped() and player.is_hovered == true:
+	if Input.is_action_just_pressed("left_click") and shoot_cooldown_timer.is_stopped():
 	#and player.can_fire == true:
 		_shoot(0.0)
 	else:
@@ -53,7 +53,8 @@ func _handle_firing_inputs(delta: float) -> void:
 
 #region Charge Fire Code
 	if can_charge == true and player.current_health >= 25:
-		if Input.is_action_pressed("left_click")and player.is_hovered == true:
+		if Input.is_action_pressed("left_click"):
+		#and player.is_hovered == true:
 			_process_charging(delta)
 
 

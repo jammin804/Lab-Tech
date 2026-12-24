@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PowerResource" format=3 uid="uid://cnqenvbl02m5j"]
 
-[ext_resource type="PackedScene" uid="uid://bdpkpuifyj84f" path="res://scenes/Components/Power Components/rampage_power.tscn" id="1_y7n5g"]
+[ext_resource type="PackedScene" uid="uid://bdpkpuifyj84f" path="res://scenes/Components/Power Components [Deprecated]/rampage_power.tscn" id="1_y7n5g"]
 [ext_resource type="Script" uid="uid://bafva4cl5nlnq" path="res://resources/Pick3/powers/power_resource.gd" id="2_rf6vh"]
 
 [resource]

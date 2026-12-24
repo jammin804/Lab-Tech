@@ -25,8 +25,8 @@ func add_upgrade(upgrade, stats):
 			current_stats.attackSpeedMulti += stats
 		PlayerManager.current_stats.upgrades.ADD_BULLET:
 			current_stats.bullets += stats
-		PlayerManager.current_stats.upgrades.ADD_HEALTH:
-			current_stats.addHealth += stats
+		#PlayerManager.current_stats.upgrades.:
+			#current_stats.addHealth += stats
 		PlayerManager.current_stats.upgrades.REDUCE_CHARGE_RATE:
 			PlayerManager.current_stats.charge_rate += stats
 		PlayerManager.current_stats.upgrades.ADD_SHIELD:
