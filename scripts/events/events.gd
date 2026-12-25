@@ -25,7 +25,6 @@ signal win_condition_fail
 signal win_condition_success
 signal spawn_enemy(body: Enemy)
 
-
 #Scene Management
 signal lab_transition_finished
 signal share_current_scene_name(scene_name: String)
@@ -40,5 +39,8 @@ signal power_enemy_hurt(body: Enemy)
 signal power_player_shoot(bullet: Projectile)
 signal shield_added
 signal shield_damaged
+
+#Upgrade/Perk System
+signal upgrade_selected(upgrade_name: String)
 
 var target_talent_tab : int = 0
