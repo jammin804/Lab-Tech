@@ -13,4 +13,5 @@ icon = SubResource("AtlasTexture_pkk0v")
 upgrade_name = "Charge Beam"
 upgrade_description = "Charge Shot Becomes a Piercing Beam"
 upgrade = 5
+upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

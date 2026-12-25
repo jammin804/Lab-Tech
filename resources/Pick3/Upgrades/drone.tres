@@ -3,15 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://jei3hjcvv27" path="res://assets/ui/skill_tree/spritesheet.png" id="1_wjkwj"]
 [ext_resource type="Script" uid="uid://7pod45ky1nt3" path="res://resources/Pick3/upgrade_resource.gd" id="2_5un52"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_v672b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjkwj"]
 atlas = ExtResource("1_wjkwj")
-region = Rect2(16, 20, 16, 20)
+region = Rect2(0, 40, 16, 20)
 
 [resource]
 script = ExtResource("2_5un52")
-icon = SubResource("AtlasTexture_v672b")
-upgrade_name = "Shield"
-upgrade_description = "Takes 1 instance of damage for player. Resets at the start of battle."
-upgrade = 8
-stat = 1.0
+icon = SubResource("AtlasTexture_wjkwj")
+upgrade_name = "Drone"
+upgrade_description = "Auto firing drone that fires bullets half your damage"
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

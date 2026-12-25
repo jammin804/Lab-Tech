@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cqueta70ubjqr" path="res://scenes/enemy.tscn" id="15_85ul7"]
 [ext_resource type="PackedScene" uid="uid://edlqqwhtasyq" path="res://scenes/UI/heart_break.tscn" id="15_d748c"]
 [ext_resource type="PackedScene" uid="uid://bogawab6ydtph" path="res://scenes/UI/result_screen_new.tscn" id="16_d748c"]
+[ext_resource type="PackedScene" uid="uid://cov3u17kl0xe3" path="res://scenes/Upgrades/pick_3.tscn" id="22_o6lyy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkca0"]
 atlas = ExtResource("3_0nsmb")
@@ -391,6 +392,7 @@ offset_top = -46.0
 offset_bottom = -46.0
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1660244803]
+visible = false
 offset_top = 30.0
 offset_right = 48.0
 offset_bottom = 64.0
@@ -419,6 +421,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Add Drone"
 alignment = 0
+
+[node name="Pick3" parent="." unique_id=1535268448 instance=ExtResource("22_o6lyy")]
 
 [connection signal="body_entered" from="Pausable/SwitchCollision" to="." method="_on_switch_collision_body_entered"]
 [connection signal="timeout" from="Pausable/Timer" to="." method="_on_timer_timeout"]

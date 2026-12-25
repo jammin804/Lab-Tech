@@ -13,4 +13,5 @@ icon = SubResource("AtlasTexture_87hj3")
 upgrade_name = "Bullet DMG UP"
 upgrade_description = "+5% projectile DMG "
 stat = 0.05
+upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

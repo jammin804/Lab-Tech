@@ -31,6 +31,8 @@ func add_upgrade(upgrade, stats):
 			PlayerManager.current_stats.charge_rate += stats
 		PlayerManager.current_stats.upgrades.ADD_SHIELD:
 			PlayerManager.current_stats.shields += stats
+		PlayerManager.current_stats.upgrades.NONE:
+			return
 
 #Is this a duplicate?
 	#if upgrade == PlayerManager.current_stats.upgrades.ADD_DAMAGE:

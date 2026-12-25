@@ -44,4 +44,4 @@ func _input(event: InputEvent) -> void:
 func _on_upgrade_selected() -> void:
 	pick3_card_container.hide()
 	can_select = false
-	upgrade_has_been_selected.show()
+	#upgrade_has_been_selected.show()

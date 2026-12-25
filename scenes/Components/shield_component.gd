@@ -5,6 +5,10 @@ extends Node2D
 var shield_amount := 0
 
 func _ready() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	self.global_position.x = player.global_position.x
+	self.global_position.y = player.global_position.y + 7
+
 	shield_amount = PlayerManager.current_stats.shields
 	check_shields()
 	Events.shield_added.connect(on_shield_added)
@@ -14,7 +18,7 @@ func _ready() -> void:
 
 func check_shields() -> void:
 	#shield_amount = PlayerManager.current_stats.shields
-	print("Current shiled amount %d" %shield_amount)
+	#print("Current shiled amount %d" %shield_amount)
 	if shield_amount > 0:
 		visible = true
 	else:

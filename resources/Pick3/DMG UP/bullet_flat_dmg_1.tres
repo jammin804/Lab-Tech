@@ -13,4 +13,5 @@ icon = SubResource("AtlasTexture_twldj")
 upgrade_name = "Flat DMG UP"
 upgrade_description = "+3 projectile DMG "
 stat = 3.0
+upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

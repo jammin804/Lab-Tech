@@ -12,6 +12,5 @@ script = ExtResource("1_t4t4i")
 icon = SubResource("AtlasTexture_v672b")
 upgrade_name = "Shield"
 upgrade_description = "Takes 1 instance of damage for player. Resets at the start of battle."
-upgrade = 8
 stat = 1.0
 metadata/_custom_type_script = "uid://7pod45ky1nt3"
