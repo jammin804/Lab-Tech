@@ -1,6 +1,6 @@
 @icon ("res://addons/at-icons/node2d/shield.svg")
 class_name ShieldComponent
-extends Node2D
+extends CharacterBody2D
 
 var shield_amount := 0
 

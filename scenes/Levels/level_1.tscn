@@ -337,7 +337,23 @@ unique_name_in_owner = true
 one_shot = true
 autostart = true
 
+[node name="Lanes" type="Node2D" parent="Pausable" unique_id=1095942501]
+
+[node name="TopLaneSpawn" type="Marker2D" parent="Pausable/Lanes" unique_id=1684224505 groups=["lanes"]]
+unique_name_in_owner = true
+position = Vector2(32, 140)
+
+[node name="MiddleLaneSpawn" type="Marker2D" parent="Pausable/Lanes" unique_id=1754669104 groups=["lanes"]]
+position = Vector2(32, 210)
+
+[node name="BottomLaneSpawn" type="Marker2D" parent="Pausable/Lanes" unique_id=1557132631 groups=["lanes"]]
+position = Vector2(32, 265)
+
 [node name="SpawnPoints" type="Node2D" parent="Pausable" unique_id=2117564811]
+
+[node name="TopSpawnPoint" type="Marker2D" parent="Pausable/SpawnPoints" unique_id=11943156 groups=["ground_spawns"]]
+unique_name_in_owner = true
+position = Vector2(621, 140)
 
 [node name="BottomSpawnPoint" type="Marker2D" parent="Pausable/SpawnPoints" unique_id=2095093862 groups=["ground_spawns"]]
 unique_name_in_owner = true
@@ -350,10 +366,6 @@ position = Vector2(621, 204)
 [node name="TeleportPoint" type="Marker2D" parent="Pausable/SpawnPoints" unique_id=1276716611 groups=["ground_spawns"]]
 unique_name_in_owner = true
 position = Vector2(675, 285)
-
-[node name="TopSpawnPoint" type="Marker2D" parent="Pausable/SpawnPoints" unique_id=1684224505 groups=["ground_spawns"]]
-unique_name_in_owner = true
-position = Vector2(621, 140)
 
 [node name="Camera" parent="Pausable" unique_id=263792174 instance=ExtResource("5_7u17y")]
 position = Vector2(319, 179)
@@ -371,7 +383,7 @@ position = Vector2(312, 128)
 level_info = ExtResource("2_a60bd")
 spawns_remaining_label = NodePath("../../UILayer/HUD/LevelGUI/MarginContainer/HBoxContainer/StatsLabels/SpawnsRemainingLabel")
 total_waves = 10
-spawn_locations = [NodePath("../SpawnPoints/BottomSpawnPoint"), NodePath("../SpawnPoints/TopSpawnPoint")]
+spawn_locations = [NodePath("../SpawnPoints/BottomSpawnPoint"), NodePath("../SpawnPoints/TopSpawnPoint"), NodePath("../SpawnPoints/MiddleSpawnPoint")]
 
 [node name="LevelBGM" type="AudioStreamPlayer2D" parent="Pausable" unique_id=862273180]
 stream = ExtResource("8_14nfc")

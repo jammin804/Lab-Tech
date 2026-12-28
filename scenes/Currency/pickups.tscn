@@ -88,7 +88,7 @@ _data = {
 &"bounce": SubResource("Animation_ksh5r")
 }
 
-[node name="Pickups" type="Area2D" unique_id=1694982520]
+[node name="Pickups" type="Area2D" unique_id=1694982520 groups=["pickup"]]
 script = ExtResource("1_fjgk1")
 type = ExtResource("2_m4pjf")
 shader_material = SubResource("ShaderMaterial_ib7x1")

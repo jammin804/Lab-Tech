@@ -12,5 +12,4 @@ script = ExtResource("2_0vwyd")
 icon = SubResource("AtlasTexture_4bj1a")
 upgrade_name = "Roomba"
 upgrade_description = "+10% Chance to stun the enemy"
-upgrade_picked = true
 metadata/_custom_type_script = "uid://7pod45ky1nt3"

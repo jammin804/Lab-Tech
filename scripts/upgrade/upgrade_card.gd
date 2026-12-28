@@ -24,7 +24,7 @@ func apply_upgrade():
 
 	PlayerManager.add_upgrade(upgrade_resource.upgrade, upgrade_resource.stat)
 	upgrade_resource.upgrade_picked = true
-	print(upgrade_name_label.text)
+	#print(upgrade_name_label.text)
 	upgrade_selected.emit()
 	Events.upgrade_selected.emit(upgrade_name_label.text)
 

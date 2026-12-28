@@ -1,3 +1,73 @@
 [gd_scene format=3 uid="uid://dakmsabhnk6qv"]
 
-[node name="RoombaComponent" type="Node2D" unique_id=1332532032]
+[ext_resource type="Script" uid="uid://b6ta6jjf67yyt" path="res://scenes/Components/roomba_component.gd" id="1_ros00"]
+[ext_resource type="Texture2D" uid="uid://da7uy207qbvhp" path="res://assets/character/warped_dude/chibi-robot.png" id="2_kw3an"]
+[ext_resource type="Texture2D" uid="uid://yqbkb5h6foco" path="res://assets/character/warped_dude/chibi-robot1.png" id="3_veesk"]
+[ext_resource type="Texture2D" uid="uid://cg3p1g4e1lov0" path="res://assets/character/warped_dude/chibi-robot2.png" id="4_m0gwn"]
+[ext_resource type="Texture2D" uid="uid://bdqb4cqs1rlpw" path="res://assets/character/warped_dude/chibi-robot3.png" id="5_yejpu"]
+[ext_resource type="Texture2D" uid="uid://cghtj84vv8csa" path="res://assets/character/warped_dude/chibi-robot4.png" id="6_5hi6k"]
+[ext_resource type="Texture2D" uid="uid://bw745x3gide12" path="res://assets/character/warped_dude/chibi-robot5.png" id="7_gu4sw"]
+[ext_resource type="Texture2D" uid="uid://6etqrtdsho5f" path="res://assets/character/warped_dude/chibi-robot6.png" id="8_56s04"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qti4y"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kw3an")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_veesk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m0gwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yejpu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5hi6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gu4sw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_56s04")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kcih1"]
+radius = 31.0
+height = 62.0
+
+[node name="RoombaComponent" type="Area2D" unique_id=602032174]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_ros00")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1908119424]
+sprite_frames = SubResource("SpriteFrames_qti4y")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.82980704
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119688085]
+position = Vector2(-1, 5)
+shape = SubResource("CapsuleShape2D_kcih1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=843894307]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

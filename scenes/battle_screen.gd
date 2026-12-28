@@ -51,6 +51,7 @@ var grade = ""
 @onready var bottom_spawn_point: Marker2D = %BottomSpawnPoint
 @onready var teleport_point: Marker2D = %TeleportPoint
 @onready var top_spawn_point: Marker2D = %TopSpawnPoint
+@onready var middle_spawn_point: Marker2D = %MiddleSpawnPoint
 
 
 func _ready() -> void:

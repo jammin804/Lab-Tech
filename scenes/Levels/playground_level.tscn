@@ -20,8 +20,18 @@
 [ext_resource type="PackedScene" uid="uid://dg66c7f7p6iii" path="res://scenes/pause_menu.tscn" id="14_xuedy"]
 [ext_resource type="PackedScene" uid="uid://cqueta70ubjqr" path="res://scenes/enemy.tscn" id="15_85ul7"]
 [ext_resource type="PackedScene" uid="uid://edlqqwhtasyq" path="res://scenes/UI/heart_break.tscn" id="15_d748c"]
+[ext_resource type="PackedScene" uid="uid://dakmsabhnk6qv" path="res://scenes/Components/roomba_component.tscn" id="15_utkvj"]
 [ext_resource type="PackedScene" uid="uid://bogawab6ydtph" path="res://scenes/UI/result_screen_new.tscn" id="16_d748c"]
 [ext_resource type="PackedScene" uid="uid://cov3u17kl0xe3" path="res://scenes/Upgrades/pick_3.tscn" id="22_o6lyy"]
+[ext_resource type="Script" uid="uid://7pod45ky1nt3" path="res://resources/Pick3/upgrade_resource.gd" id="23_yfbcr"]
+[ext_resource type="Resource" uid="uid://jhtmtlkfh3qr" path="res://resources/Pick3/Upgrades/shield.tres" id="24_utkvj"]
+[ext_resource type="Resource" uid="uid://fmwuf74o14c0" path="res://resources/Pick3/Upgrades/drone.tres" id="25_he368"]
+[ext_resource type="Resource" uid="uid://747s7gy6t1w7" path="res://resources/Pick3/Upgrades/roomba.tres" id="26_kyr3c"]
+[ext_resource type="Resource" uid="uid://dxjwlygjadts7" path="res://resources/Pick3/CHARGE/charge_beam.tres" id="27_ohwoq"]
+[ext_resource type="Resource" uid="uid://gkug7koim6n8" path="res://resources/Pick3/CHARGE/charge_rate_1.tres" id="28_3qiv5"]
+[ext_resource type="Resource" uid="uid://b1bsqlpv8mo5t" path="res://resources/Pick3/DMG UP/bullet_dmg_1.tres" id="29_7e2ab"]
+[ext_resource type="Resource" uid="uid://byb4yc1mjtgij" path="res://resources/Pick3/Upgrades/elec_shock.tres" id="30_a64v7"]
+[ext_resource type="Resource" uid="uid://ch0d7gm1vsuip" path="res://resources/Pick3/DMG UP/bullet_flat_dmg_1.tres" id="31_rcrcs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkca0"]
 atlas = ExtResource("3_0nsmb")
@@ -223,16 +233,19 @@ wait_time = 2.0
 one_shot = true
 autostart = true
 
-[node name="Pickups" parent="Pausable" unique_id=1694982520 instance=ExtResource("12_w4kf8")]
+[node name="Pickups" parent="Pausable" unique_id=1694982520 groups=["pickup"] instance=ExtResource("12_w4kf8")]
 position = Vector2(122, 59)
 
-[node name="Pickups2" parent="Pausable" unique_id=756765294 instance=ExtResource("12_w4kf8")]
+[node name="Pickups2" parent="Pausable" unique_id=756765294 groups=["pickup"] instance=ExtResource("12_w4kf8")]
 position = Vector2(163, 68)
 type = ExtResource("13_jqjvn")
 
-[node name="Pickups3" parent="Pausable" unique_id=548230137 instance=ExtResource("12_w4kf8")]
+[node name="Pickups3" parent="Pausable" unique_id=548230137 groups=["pickup"] instance=ExtResource("12_w4kf8")]
 position = Vector2(200, 56)
 type = ExtResource("14_o6lyy")
+
+[node name="RoombaComponent" parent="Pausable" unique_id=1873815219 instance=ExtResource("15_utkvj")]
+position = Vector2(88, 58)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=459962682]
 process_mode = 3
@@ -423,6 +436,8 @@ text = "Add Drone"
 alignment = 0
 
 [node name="Pick3" parent="." unique_id=1535268448 instance=ExtResource("22_o6lyy")]
+visible = false
+upgrade_array = Array[ExtResource("23_yfbcr")]([ExtResource("24_utkvj"), ExtResource("25_he368"), ExtResource("26_kyr3c"), ExtResource("27_ohwoq"), ExtResource("28_3qiv5"), ExtResource("29_7e2ab"), ExtResource("30_a64v7"), ExtResource("31_rcrcs")])
 
 [connection signal="body_entered" from="Pausable/SwitchCollision" to="." method="_on_switch_collision_body_entered"]
 [connection signal="timeout" from="Pausable/Timer" to="." method="_on_timer_timeout"]

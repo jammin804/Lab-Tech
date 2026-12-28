@@ -4,12 +4,7 @@
 [ext_resource type="Script" uid="uid://mfmy7eahpx3g" path="res://scenes/Upgrades/pick_3.gd" id="1_di6f7"]
 [ext_resource type="Script" uid="uid://7pod45ky1nt3" path="res://resources/Pick3/upgrade_resource.gd" id="2_6qy0d"]
 [ext_resource type="Resource" uid="uid://jhtmtlkfh3qr" path="res://resources/Pick3/Upgrades/shield.tres" id="3_5dru2"]
-[ext_resource type="Resource" uid="uid://dxjwlygjadts7" path="res://resources/Pick3/CHARGE/charge_beam.tres" id="3_gn45a"]
-[ext_resource type="Resource" uid="uid://gkug7koim6n8" path="res://resources/Pick3/CHARGE/charge_rate_1.tres" id="4_wy5na"]
 [ext_resource type="Resource" uid="uid://747s7gy6t1w7" path="res://resources/Pick3/Upgrades/roomba.tres" id="5_6qy0d"]
-[ext_resource type="Resource" uid="uid://b1bsqlpv8mo5t" path="res://resources/Pick3/DMG UP/bullet_dmg_1.tres" id="5_wy5na"]
-[ext_resource type="Resource" uid="uid://byb4yc1mjtgij" path="res://resources/Pick3/Upgrades/elec_shock.tres" id="7_gn45a"]
-[ext_resource type="Resource" uid="uid://ch0d7gm1vsuip" path="res://resources/Pick3/DMG UP/bullet_flat_dmg_1.tres" id="8_mx8wr"]
 [ext_resource type="Resource" uid="uid://fmwuf74o14c0" path="res://resources/Pick3/Upgrades/drone.tres" id="10_5dru2"]
 
 [node name="Pick3" type="Control" unique_id=1535268448]
@@ -20,7 +15,7 @@ offset_top = 20.0
 offset_right = 317.0
 offset_bottom = 177.0
 script = ExtResource("1_di6f7")
-upgrade_array = Array[ExtResource("2_6qy0d")]([ExtResource("3_5dru2"), ExtResource("10_5dru2"), ExtResource("3_gn45a"), ExtResource("4_wy5na"), ExtResource("5_6qy0d"), ExtResource("5_wy5na"), ExtResource("7_gn45a"), ExtResource("8_mx8wr")])
+upgrade_array = Array[ExtResource("2_6qy0d")]([ExtResource("3_5dru2"), ExtResource("10_5dru2"), ExtResource("5_6qy0d")])
 
 [node name="UpgradeSelected" type="PanelContainer" parent="." unique_id=77943265]
 visible = false

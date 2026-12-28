@@ -19,10 +19,12 @@ func _get_configuration_warnings() -> PackedStringArray:
 	else:
 		return[]
 
-func flip_sprite() -> void:
+func flip_sprite(direction: int) -> void:
 	#direction *= -1
 	if flip_h:
 		sprite.scale.x *= -1
+		direction *= -1
 
 	if flip_v:
 		sprite.scale.y *= -1
+		direction *= -1

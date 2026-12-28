@@ -3,7 +3,7 @@ extends Node
 
 const UPGRADE_SCENE_PATHS = {
 	Constants.upgrades.SHIELD : "uid://dddhtvp84a2bk",
-	Constants.upgrades.ROOMBA: "",
+	Constants.upgrades.ROOMBA: "uid://dakmsabhnk6qv",
 	Constants.upgrades.DRONE: "uid://dg3lep2meldxf",
 }
 
@@ -29,3 +29,6 @@ func _on_upgrade_selected(upgrade_name: String) -> void:
 	if upgrade_name == "Drone":
 		add_upgrade(Constants.upgrades.DRONE)
 		print("Add the drone component")
+	if upgrade_name == "Roomba":
+		add_upgrade(Constants.upgrades.ROOMBA)
+		print("Add the roomba component")

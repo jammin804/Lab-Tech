@@ -21,13 +21,24 @@ func _ready() -> void:
 			upgrade_array.pop_at(upgrade_index)
 		upgrade_index += 1
 
-	panel.upgrade_resource = upgrade_array[0]
-	panel_2.upgrade_resource = upgrade_array[1]
-	panel_3.upgrade_resource = upgrade_array[2]
+	if upgrade_array.size() > 2:
+		panel.upgrade_resource = upgrade_array[0]
+		panel_2.upgrade_resource = upgrade_array[1]
+		panel_3.upgrade_resource = upgrade_array[2]
 
-	panel.setup()
-	panel_2.setup()
-	panel_3.setup()
+		panel.setup()
+		panel_2.setup()
+		panel_3.setup()
+	elif upgrade_array.size() > 1:
+		panel.upgrade_resource = upgrade_array[0]
+		panel_2.upgrade_resource = upgrade_array[1]
+
+		panel.setup()
+		panel_2.setup()
+
+	else:
+		panel.upgrade_resource = upgrade_array[0]
+		panel.setup()
 
 
 	for node:UpgradeCard in pick3_card_container.get_children():

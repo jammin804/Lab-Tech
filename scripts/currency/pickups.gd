@@ -63,9 +63,8 @@ func _on_area_entered(area: Area2D) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if can_click and is_sound_just_played == false:
-			Events.increase_currency.emit(money_amount)
+			collect_money()
 
-			play_sfx()
 
 
 func _on_update_currency(amount) -> void:
@@ -74,14 +73,10 @@ func _on_update_currency(amount) -> void:
 
 func _on_mouse_entered() -> void:
 	can_click = true
-	#sprite.material = shader_material
-	print("Can click?")
 
 
 func _on_mouse_exited() -> void:
 	can_click = false
-	#sprite.material = null
-	print("Can't Click")
 
 
 func play_sfx():
@@ -91,3 +86,8 @@ func play_sfx():
 
 func _on_pickup_sfx_finished() -> void:
 	queue_free()
+
+
+func collect_money():
+	Events.increase_currency.emit(money_amount)
+	play_sfx()
