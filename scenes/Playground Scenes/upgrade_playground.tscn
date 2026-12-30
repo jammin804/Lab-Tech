@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ca80lio667nbm" path="res://scripts/playgroundtesting/upgrade_playground.gd" id="1_rioud"]
 [ext_resource type="PackedScene" uid="uid://lccgrpafmldk" path="res://scenes/debug/debug_text_overlay.tscn" id="2_e4bd0"]
-[ext_resource type="PackedScene" uid="uid://dmf8iyt18assc" path="res://scenes/UI/SelectPowers/select_powers_ui.tscn" id="2_rioud"]
+[ext_resource type="PackedScene" uid="uid://bogawab6ydtph" path="res://scenes/UI/result_screen_new.tscn" id="3_e4bd0"]
 
 [node name="Upgrade Playground" type="Control" unique_id=900757078]
 layout_mode = 3
@@ -13,10 +13,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rioud")
-
-[node name="SelectPowersUI" parent="." unique_id=1278922412 instance=ExtResource("2_rioud")]
-layout_mode = 1
-mouse_filter = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=877788388]
 visible = false
@@ -31,11 +27,14 @@ offset_bottom = 40.0
 
 [node name="Powers" type="Node" parent="." unique_id=1920660110]
 
-[node name="PowerBtn" type="Button" parent="." unique_id=1442543831]
+[node name="ResultBtn" type="Button" parent="." unique_id=1442543831]
 layout_mode = 0
 offset_right = 102.0
 offset_bottom = 24.0
-text = "power up!"
+text = "Show Result"
 
-[connection signal="open_select_power_screen" from="." to="SelectPowersUI" method="_on_upgrade_playground_open_select_power_screen"]
-[connection signal="pressed" from="PowerBtn" to="." method="_on_power_btn_pressed"]
+[node name="ResultScreenNew" parent="." unique_id=908788247 instance=ExtResource("3_e4bd0")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="ResultBtn" to="." method="_on_result_btn_pressed"]

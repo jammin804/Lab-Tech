@@ -17,7 +17,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_sc8fn")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=830378213]
+[node name="ResultCanvas" type="TextureRect" parent="." unique_id=830378213]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,7 +33,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_qti4y")
 
-[node name="ColorRect" type="ColorRect" parent="TextureRect" unique_id=236288869]
+[node name="ColorRect" type="ColorRect" parent="ResultCanvas" unique_id=236288869]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
@@ -42,7 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0627451, 0.03137255, 0.03137255, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="TextureRect" unique_id=925319255]
+[node name="MarginContainer" type="MarginContainer" parent="ResultCanvas" unique_id=925319255]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,64 +55,64 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer" unique_id=1843779110]
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultCanvas/MarginContainer" unique_id=1843779110]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=222553144]
+[node name="HBoxContainer" type="HBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer" unique_id=222553144]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="Col1" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1122724697]
+[node name="Col1" type="VBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1122724697]
 layout_mode = 2
 theme_override_constants/separation = -1
 
-[node name="LevelLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1625026978]
+[node name="LevelLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1625026978]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Level 1"
 
-[node name="EnemyDestoryedLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1077264870]
+[node name="EnemyDestoryedLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1077264870]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Enemies"
 
-[node name="DamageDoneLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1769679892]
+[node name="DamageDoneLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1769679892]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Damage Done"
 
-[node name="DamageTakenLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1485794844]
+[node name="DamageTakenLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1485794844]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Damage Taken"
 
-[node name="MoneyCollectedLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=2135635905]
+[node name="MoneyCollectedLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=2135635905]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Money"
 
-[node name="ScrapsCollectLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1872387178]
+[node name="ScrapsCollectLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1872387178]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Scrap"
 
-[node name="CoresCollectedLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1903453102]
+[node name="CoresCollectedLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col1" unique_id=1903453102]
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "Cores"
 
-[node name="Control2" type="Control" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1015028653]
+[node name="Control2" type="Control" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1015028653]
 layout_mode = 2
 
-[node name="Col2" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1079165489]
+[node name="Col2" type="VBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1079165489]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = -1
 
-[node name="SuccessLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1464811661]
+[node name="SuccessLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1464811661]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -119,43 +120,35 @@ theme_override_font_sizes/font_size = 6
 text = "Success"
 horizontal_alignment = 2
 
-[node name="EnemyDestoryedLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=2080291672]
+[node name="EnemyDestoryedLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=2080291672]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="DamageDoneLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=2072777174]
+[node name="DamageDoneLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=2072777174]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="DamageTakenLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=913648971]
+[node name="DamageTakenLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=913648971]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="MoneyCollectedLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1483745522]
+[node name="MoneyCollectedLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1483745522]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="ScrapsCollectLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1068743289]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_font_sizes/font_size = 6
-text = "0"
-horizontal_alignment = 2
-
-[node name="CoresLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1782415846]
+[node name="ScrapsCollectLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1068743289]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -163,78 +156,86 @@ theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Control" type="Control" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1299797499]
+[node name="CoresLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/Col2" unique_id=1782415846]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 6
+text = "0"
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1299797499]
 layout_mode = 2
 
-[node name="BonusStatsCol3- In Progress" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=381614709]
+[node name="BonusStatsCol3- In Progress" type="VBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer" unique_id=381614709]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = -1
 
-[node name="Bonus1Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=803455519]
+[node name="Bonus1Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=803455519]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus2Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=378731710]
+[node name="Bonus2Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=378731710]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus3Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1042452784]
+[node name="Bonus3Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1042452784]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus4Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1083889878]
+[node name="Bonus4Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1083889878]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus5Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=37237627]
+[node name="Bonus5Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=37237627]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus6Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1131552587]
+[node name="Bonus6Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=1131552587]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="Bonus7Label" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=387497546]
+[node name="Bonus7Label" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/HBoxContainer/BonusStatsCol3- In Progress" unique_id=387497546]
 layout_mode = 2
 theme_override_font_sizes/font_size = 6
 text = "0"
 horizontal_alignment = 2
 
-[node name="HSeparator" type="HSeparator" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=2085403849]
+[node name="HSeparator" type="HSeparator" parent="ResultCanvas/MarginContainer/VBoxContainer" unique_id=2085403849]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer" unique_id=7924415]
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer" unique_id=7924415]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer" unique_id=921435422]
+[node name="HBoxContainer2" type="HBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer" unique_id=921435422]
 layout_mode = 2
 theme_override_constants/separation = 27
 alignment = 1
 
-[node name="TotalLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1101532705]
+[node name="TotalLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1101532705]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 6
 text = "Total Resources"
 
-[node name="Control2" type="Control" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=442170645]
+[node name="Control2" type="Control" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=442170645]
 layout_mode = 2
 
-[node name="TotalNumberLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=422305172]
+[node name="TotalNumberLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer2" unique_id=422305172]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
@@ -243,23 +244,23 @@ theme_override_colors/font_color = Color(0.36078432, 0.61960787, 0.42352942, 1)
 theme_override_font_sizes/font_size = 6
 text = "0"
 
-[node name="MarginContainer" type="MarginContainer" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1298565750]
+[node name="MarginContainer" type="MarginContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1298565750]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_bottom = 3
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer" unique_id=581576844]
+[node name="HBoxContainer3" type="HBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer" unique_id=581576844]
 layout_mode = 2
 
-[node name="LevelGradeLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1418644948]
+[node name="LevelGradeLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=1418644948]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 6
 text = "Level"
 
-[node name="LetterGradeLabel" type="Label" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=2029820737]
+[node name="LetterGradeLabel" type="Label" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/MarginContainer/HBoxContainer3" unique_id=2029820737]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -267,24 +268,25 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 6
 text = "A"
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1813186686]
+[node name="HBoxContainer3" type="HBoxContainer" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1813186686]
 layout_mode = 2
 theme_override_constants/separation = 28
 alignment = 1
 
-[node name="ReturnBtn" type="Button" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1175631162]
+[node name="ReturnBtn" type="Button" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1175631162]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 6
 text = "Return To Lab"
 
-[node name="ContinueBtn" type="Button" parent="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1396167226]
+[node name="ContinueBtn" type="Button" parent="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1396167226]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 6
-text = "Next Level"
+text = "Select Upgrade"
 
-[connection signal="pressed" from="TextureRect/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3/ReturnBtn" to="." method="_on_return_btn_pressed"]
+[connection signal="pressed" from="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3/ReturnBtn" to="." method="_on_return_btn_pressed"]
+[connection signal="pressed" from="ResultCanvas/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer3/ContinueBtn" to="." method="_on_continue_btn_pressed"]

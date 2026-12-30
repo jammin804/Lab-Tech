@@ -1,4 +1,7 @@
+class_name PickThree
 extends Control
+
+const LAB_SCENE : String = "uid://dmqv875jehqwm"
 
 @export var upgrade_array : Array[UpgradeResource]
 
@@ -9,9 +12,9 @@ var upgrade_card: PackedScene = load("uid://bbjl6ngi80t6h")
 @onready var upgrade_has_been_selected: PanelContainer = $UpgradeSelected
 @onready var power_container: HBoxContainer = %PowerContainer
 
-@onready var panel: UpgradeCard = $HBoxContainer/Panel
-@onready var panel_2: UpgradeCard = $HBoxContainer/Panel2
-@onready var panel_3: UpgradeCard = $HBoxContainer/Panel3
+#@onready var panel: UpgradeCard = $HBoxContainer/Panel
+#@onready var panel_2: UpgradeCard = $HBoxContainer/Panel2
+#@onready var panel_3: UpgradeCard = $HBoxContainer/Panel3
 
 func _ready() -> void:
 	#upgrade_array.shuffle() Commented out for testing
@@ -38,4 +41,5 @@ func _input(event: InputEvent) -> void:
 func _on_upgrade_selected() -> void:
 	power_container.hide()
 	can_select = false
+	LevelTransition.change_scene_to(LAB_SCENE)
 	#upgrade_has_been_selected.show()

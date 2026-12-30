@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const RESULT_SCREEN = preload("res://scenes/UI/result_screen_new.tscn")
 
+
 func _ready() -> void:
 	layer = 100
 

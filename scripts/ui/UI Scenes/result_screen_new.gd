@@ -2,6 +2,7 @@ class_name ResultScreenNew
 extends Control
 
 const GRADE_RANKS = ["F", "D", "C", "B", "A", "S"]
+const PICK_THREE_SCENE = preload("uid://cov3u17kl0xe3")
 
 @export var player : PackedScene
 #@export var level : PackedScene
@@ -9,7 +10,7 @@ const GRADE_RANKS = ["F", "D", "C", "B", "A", "S"]
 var player_won: bool = false #this will be change after a certain event is called
 var cash_total: int = 0
 var scene_name: String
-
+@onready var result_canvas: TextureRect = %ResultCanvas
 @onready var success_label: Label = %SuccessLabel
 @onready var enemy_label:Label = %EnemyDestoryedLabel
 @onready var damage_done_label: Label = %DamageDoneLabel
@@ -113,17 +114,18 @@ func _set_total_label(value: int) -> void:
 #endregion
 
 func _reveal_buttons() -> void:
-	return_btn.show()
+	continue_btn.show()
+	#return_btn.show()
 
-	if player_won:
-		continue_btn.show()
-	else:
-		continue_btn.hide()
+	#if player_won:
+		#continue_btn.show()
+	#else:
+		#continue_btn.hide()
 
-func _on_continue_pressed ()-> void:
-	get_tree().paused = false
-	queue_free()
-	LevelTransition.change_scene_to("res://scenes/Levels/level_2.tscn")
+#func _on_continue_pressed ()-> void:
+	#get_tree().paused = false
+	#queue_free()
+	#LevelTransition.change_scene_to("res://scenes/Levels/level_2.tscn")
 
 func _on_return_pressed ()-> void:
 	get_tree().paused = false
@@ -153,3 +155,9 @@ func update_wave_data():
 	#Globals.current_wave -= 1
 	print("Previous Wave ", Globals.prev_wave)
 	print("Current Wave ", Globals.current_wave)
+
+
+func _on_continue_btn_pressed() -> void:
+	var pick_three : PickThree = PICK_THREE_SCENE.instantiate()
+	result_canvas.hide()
+	add_child(pick_three)

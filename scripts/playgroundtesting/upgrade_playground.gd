@@ -3,6 +3,7 @@ extends Control
 signal open_select_power_screen
 
 @export var player: PlayerNew
+@onready var result_screen_new: ResultScreenNew = $ResultScreenNew
 
 
 func _input(event: InputEvent) -> void:
@@ -11,6 +12,7 @@ func _input(event: InputEvent) -> void:
 			print(player.firing_component.bullet_strength)
 
 
-func _on_power_btn_pressed() -> void:
-	print("Emit signal for power button to open")
-	open_select_power_screen.emit()
+func _on_result_btn_pressed() -> void:
+	print("Emit signal for result screen to open")
+	result_screen_new.show()
+	result_screen_new.setup(100, 1000, 0, 2000)
